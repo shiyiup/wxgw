@@ -1,5 +1,14 @@
 # 变更日志（CHANGELOG）
 
+## [0.3.10] - 2026-12-03
+- **变更人**：UIUX-Xuyl
+- **操作时间**：2026-12-03 19:56:00
+- **变更内容**：
+  - 修复 GitHub Actions 自动构建部署失败隐患（`.github/workflows/deploy.yml`、`package-lock.json`）：
+    - 在工作流中补全官方 `actions/configure-pages@v5` 环境配置步骤。
+    - 消除本机 Windows 锁文件中残留国内镜像源（`registry.npmmirror.com`）与跨平台 Rollup/Esbuild 可选依赖导致海外 Ubuntu 执行 `npm ci` 报错的问题，改为在 CI 环境直接使用官方源安装 Linux 原生依赖。
+    - 同步 `package-lock.json` 项目名与版本号为 `wxgw` / `0.3.9`。
+
 ## [0.3.9] - 2026-12-03
 - **变更人**：UIUX-Xuyl
 - **操作时间**：2026-12-03 19:38:00

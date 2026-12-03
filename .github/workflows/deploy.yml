@@ -25,10 +25,12 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: 'npm'
 
-      - name: 安装项目依赖
-        run: npm ci
+      - name: 配置 GitHub Pages 环境
+        uses: actions/configure-pages@v5
+
+      - name: 安装项目依赖（使用官方源并适配 Linux 运行环境）
+        run: rm -f package-lock.json && npm install --no-audit --no-fund --registry=https://registry.npmjs.org
 
       - name: 编译并构建生产资源
         run: npm run build
