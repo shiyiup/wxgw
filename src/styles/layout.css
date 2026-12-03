@@ -1,0 +1,493 @@
+/* ==========================================================================
+   博物馆展厅空间布局与响应式网格
+   ========================================================================== */
+
+/* 顶部御览导航栏 */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--header-height);
+  z-index: 60;
+  background: var(--bg-dock);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-subtle);
+  transition:
+    background-color var(--theme-transition),
+    border-color var(--theme-transition),
+    box-shadow 300ms ease;
+}
+
+.site-header.is-scrolled {
+  box-shadow: var(--shadow-soft);
+}
+
+.header-inner {
+  max-width: 1440px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand-mark {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.header-brand-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.brand-title {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-primary);
+  transition: color var(--theme-transition);
+}
+
+.brand-subtitle {
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  color: var(--ink-muted);
+  transition: color var(--theme-transition);
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 8px 14px;
+  font-size: 0.92rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-secondary);
+  border-radius: var(--radius-sm);
+  transition:
+    color 260ms ease,
+    background-color 260ms ease;
+}
+
+.nav-link:hover,
+.nav-link.is-active {
+  color: var(--ink-primary);
+  background: var(--bg-inset);
+}
+
+.nav-link.is-active::after {
+  content: '';
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 2px;
+  height: 2px;
+  background: var(--accent-primary);
+  border-radius: 2px;
+}
+
+.nav-index {
+  font-size: 0.72rem;
+  color: var(--accent-gold);
+  letter-spacing: 0.06em;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* 第一展厅：首屏沉浸式长卷 */
+.hero-gallery {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 680px;
+  overflow: hidden;
+  background: var(--bg-page);
+  transition: background-color var(--theme-transition);
+}
+
+.landscape-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+/* 左侧竖排卷首题签 */
+.hero-inscriptions {
+  position: absolute;
+  top: calc(var(--header-height) + 34px);
+  left: 38px;
+  z-index: 12;
+  pointer-events: none;
+}
+
+.vertical-plaque {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px 16px;
+  background: var(--bg-dock);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-soft);
+  transition:
+    background-color var(--theme-transition),
+    border-color var(--theme-transition);
+}
+
+.plaque-title {
+  margin: 0;
+  writing-mode: vertical-rl;
+  font-family: var(--font-display);
+  font-size: 2.35rem;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  line-height: 1.05;
+  color: var(--ink-primary);
+}
+
+.plaque-verse {
+  margin: 6px 0 0;
+  writing-mode: vertical-rl;
+  font-size: 0.9rem;
+  letter-spacing: 0.24em;
+  color: var(--ink-secondary);
+}
+
+.seal-stamp-vertical {
+  writing-mode: vertical-rl;
+  align-self: flex-end;
+  padding: 5px 4px;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: #f8f2e8;
+  background: var(--seal-red);
+  border-radius: 2px;
+  box-shadow: 0 2px 6px rgba(142, 40, 29, 0.28);
+  transition: background-color var(--theme-transition);
+}
+
+/* 右上角实时天象铭牌 */
+.hero-telemetry {
+  position: absolute;
+  top: calc(var(--header-height) + 34px);
+  right: 36px;
+  z-index: 12;
+  padding: 14px 18px;
+  min-width: 240px;
+  background: var(--bg-dock);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  pointer-events: none;
+  transition:
+    background-color var(--theme-transition),
+    border-color var(--theme-transition);
+}
+
+.telemetry-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 0.86rem;
+}
+
+.telemetry-row + .telemetry-row {
+  margin-top: 6px;
+}
+
+.telemetry-label {
+  color: var(--ink-muted);
+  letter-spacing: 0.12em;
+}
+
+.telemetry-value {
+  font-weight: 600;
+  color: var(--ink-primary);
+  letter-spacing: 0.08em;
+}
+
+.telemetry-tip {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border-subtle);
+  font-size: 0.76rem;
+  color: var(--ink-secondary);
+  letter-spacing: 0.05em;
+}
+
+/* 底部悬浮控制条 */
+.hero-dock {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 15;
+  width: min(1180px, calc(100% - 40px));
+  padding: 14px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  background: var(--bg-dock);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  transition:
+    background-color var(--theme-transition),
+    border-color var(--theme-transition),
+    box-shadow var(--theme-transition);
+}
+
+.dock-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dock-group--time {
+  flex: 1.35;
+  min-width: 240px;
+}
+
+.dock-group--weather {
+  flex-shrink: 0;
+}
+
+.dock-group--actions {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.dock-divider {
+  width: 1px;
+  height: 40px;
+  background: var(--border-subtle);
+  flex-shrink: 0;
+}
+
+/* 通用展厅容器 */
+.museum-section {
+  position: relative;
+  padding: 96px 0;
+  background: var(--bg-page);
+  border-top: 1px solid var(--border-subtle);
+  transition:
+    background-color var(--theme-transition),
+    border-color var(--theme-transition);
+}
+
+.museum-section--alt {
+  background: var(--bg-page-alt);
+}
+
+.section-container {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 36px;
+  margin-bottom: 44px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.section-title-block {
+  flex-shrink: 0;
+}
+
+.section-eyebrow {
+  display: inline-block;
+  font-size: 0.8rem;
+  letter-spacing: 0.24em;
+  color: var(--accent-gold);
+  margin-bottom: 6px;
+}
+
+.section-title {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--ink-primary);
+}
+
+.section-lead {
+  margin: 0;
+  max-width: 640px;
+  font-size: 0.96rem;
+  color: var(--ink-secondary);
+  letter-spacing: 0.03em;
+}
+
+/* 第二展厅：矿石研色三栏布局 */
+.pigment-workbench {
+  display: grid;
+  grid-template-columns: 330px minmax(360px, 1fr) 320px;
+  gap: 24px;
+  align-items: stretch;
+}
+
+/* 第四展厅：声景通道网格 */
+.sound-channels-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 22px;
+}
+
+/* 页脚 */
+.site-footer {
+  padding: 44px 0;
+  background: var(--bg-page-alt);
+  border-top: 1px solid var(--border-subtle);
+  transition:
+    background-color var(--theme-transition),
+    border-color var(--theme-transition);
+}
+
+.footer-inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.footer-colophon {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.footer-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.footer-meta {
+  margin: 4px 0 0;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  letter-spacing: 0.05em;
+}
+
+.footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* 响应式适配 */
+@media (max-width: 1180px) {
+  .main-nav {
+    display: none;
+  }
+
+  .pigment-workbench {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .pigment-recipe-panel {
+    grid-column: 1 / -1;
+  }
+
+  .sound-channels-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .header-inner {
+    padding: 0 16px;
+  }
+
+  .brand-subtitle {
+    display: none;
+  }
+
+  .hero-inscriptions {
+    left: 16px;
+    top: calc(var(--header-height) + 16px);
+  }
+
+  .hero-telemetry {
+    display: none;
+  }
+
+  .hero-dock {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 14px 16px;
+    bottom: 14px;
+  }
+
+  .dock-divider {
+    display: none;
+  }
+
+  .dock-group--actions {
+    justify-content: space-between;
+  }
+
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .pigment-workbench {
+    grid-template-columns: 1fr;
+  }
+
+  .sound-channels-grid {
+    grid-template-columns: 1fr;
+  }
+}

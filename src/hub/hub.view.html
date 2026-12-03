@@ -1,0 +1,175 @@
+<!-- 全屏四象动态流光背景画布：随悬停展馆实时变幻意境 -->
+    <canvas id="hub-ambient-canvas" class="hub-ambient-canvas" aria-hidden="true"></canvas>
+    <div class="hub-vignette" aria-hidden="true"></div>
+
+    <div class="hub-wrapper">
+      <!-- 精简顶部策展眉栏 -->
+      <header class="hub-header">
+        <div class="hub-brand">
+          <span class="pavilion-logo pavilion-logo--hub" aria-hidden="true">
+            <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="2" y="2" width="40" height="40" rx="9" fill="#141922" stroke="#cfa968" stroke-width="1.5"/>
+              <rect x="5.5" y="5.5" width="33" height="33" rx="6" stroke="#cfa968" stroke-opacity="0.32" stroke-width="0.9"/>
+              <circle cx="22" cy="22" r="11.5" stroke="#cfa968" stroke-opacity="0.55" stroke-width="1.1"/>
+              <path d="M22 7.5 L25.6 18.4 L36.5 22 L25.6 25.6 L22 36.5 L18.4 25.6 L7.5 22 L18.4 18.4 Z" fill="#cfa968" fill-opacity="0.18" stroke="#e6c483" stroke-width="1.25" stroke-linejoin="round"/>
+              <circle cx="22" cy="22" r="4.2" fill="#b4372a" stroke="#f5dfae" stroke-width="1.1"/>
+              <circle cx="22" cy="22" r="1.4" fill="#fff4df"/>
+            </svg>
+          </span>
+          <div class="hub-brand-copy">
+            <div class="hub-title-line">
+              <h1 class="hub-brand-name">万象格物</h1>
+              <span class="hub-brand-divider" aria-hidden="true">·</span>
+              <span class="hub-brand-sub">数字互动艺术总馆</span>
+            </div>
+            <p class="hub-tagline">山河丹青 · 天工木构 · 深海极渊 · 精密时计 — 纯算法实时造境四联展</p>
+          </div>
+        </div>
+
+        <div class="hub-meta-badge">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span id="hub-mood-indicator">四境齐开 · 轻触画匣预观气象</span>
+        </div>
+      </header>
+
+      <!-- 一屏四联展屏入口 -->
+      <main class="pavilions-grid" aria-label="四大主题互动展馆入口">
+        <!-- 卷壹：千峰青绿 -->
+        <a
+          href="#/qinglv"
+          class="pavilion-card pavilion-card--qinglv"
+          data-pavilion="qinglv"
+        >
+          <div class="card-stage">
+            <canvas class="card-preview-canvas" data-preview="qinglv"></canvas>
+            <div class="card-overlay-top">
+              <span class="card-vol">卷壹</span>
+              <span class="card-dual-badge">绢本青绿 / 寒江夜墨</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-title-row">
+              <h2 class="card-title">千峰青绿</h2>
+              <span class="card-sub">动态丹青与山水造境馆</span>
+            </div>
+            <p class="card-summary">
+              实时分形青绿长卷、拨雾生涟漪与晴雨推演，内置矿石研色台、生宣晕染画案及题跋手卷导出。
+            </p>
+            <div class="card-tags">
+              <span>分形山水</span>
+              <span>矿石研色</span>
+              <span>生宣画案</span>
+            </div>
+            <div class="card-enter">
+              <span>步入丹青长卷</span>
+              <span class="enter-arrow" aria-hidden="true">→</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- 卷贰：天工榫卯 -->
+        <a
+          href="#/sunmao"
+          class="pavilion-card pavilion-card--sunmao"
+          data-pavilion="sunmao"
+        >
+          <div class="card-stage">
+            <canvas class="card-preview-canvas" data-preview="sunmao"></canvas>
+            <div class="card-overlay-top">
+              <span class="card-vol">卷贰</span>
+              <span class="card-dual-badge">暮阁烛影 / 营造白描</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-title-row">
+              <h2 class="card-title">天工榫卯</h2>
+              <span class="card-sub">东方古建营造交互馆</span>
+            </div>
+            <p class="card-summary">
+              360° 旋转与逐层爆炸拆解三维斗拱，内置经典榫卯试装台、飞檐举折力学实验及营造蓝图导出。
+            </p>
+            <div class="card-tags">
+              <span>三维斗拱</span>
+              <span>榫卯试装</span>
+              <span>举折力学</span>
+            </div>
+            <div class="card-enter">
+              <span>步入木构大殿</span>
+              <span class="enter-arrow" aria-hidden="true">→</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- 卷叁：幽溟万米 -->
+        <a
+          href="#/youming"
+          class="pavilion-card pavilion-card--youming"
+          data-pavilion="youming"
+        >
+          <div class="card-stage">
+            <canvas class="card-preview-canvas" data-preview="youming"></canvas>
+            <div class="card-overlay-top">
+              <span class="card-vol">卷叁</span>
+              <span class="card-dual-badge">实景潜航 / 声呐测绘</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-title-row">
+              <h2 class="card-title">幽溟万米</h2>
+              <span class="card-sub">深海极渊与发光生物馆</span>
+            </div>
+            <p class="card-summary">
+              滚动驱动 11,000 米海沟压强深潜、跟随光标荧光水母、分层生物图鉴、声呐扫描与鲸歌声景。
+            </p>
+            <div class="card-tags">
+              <span>万米深潜</span>
+              <span>荧光水母</span>
+              <span>声呐测绘</span>
+            </div>
+            <div class="card-enter">
+              <span>启动深渊潜航</span>
+              <span class="enter-arrow" aria-hidden="true">→</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- 卷肆：微芒擒纵 -->
+        <a
+          href="#/qinzong"
+          class="pavilion-card pavilion-card--qinzong"
+          data-pavilion="qinzong"
+        >
+          <div class="card-stage">
+            <canvas class="card-preview-canvas" data-preview="qinzong"></canvas>
+            <div class="card-overlay-top">
+              <span class="card-vol">卷肆</span>
+              <span class="card-dual-badge">黑曜镂空 / 制表蓝图</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-title-row">
+              <h2 class="card-title">微芒擒纵</h2>
+              <span class="card-sub">精密机械与时间造物馆</span>
+            </div>
+            <p class="card-summary">
+              实时物理啮合镂空陀飞轮机芯、手动上链与 0.1× 慢放观擒纵，内置齿轮实验室与编号铭牌导出。
+            </p>
+            <div class="card-tags">
+              <span>镂空陀飞轮</span>
+              <span>0.1× 慢放</span>
+              <span>月相万年历</span>
+            </div>
+            <div class="card-enter">
+              <span>启阅精密机芯</span>
+              <span class="enter-arrow" aria-hidden="true">→</span>
+            </div>
+          </div>
+        </a>
+      </main>
+
+      <!-- 极简一行底栏 -->
+      <footer class="hub-footer">
+        <span>四座独立沉浸展馆 · 双境同步交叉淡化 · 零外部重素材纯算法实时驱动</span>
+        <span>建议佩戴耳机以聆听各馆纯算法自然与机械声景</span>
+      </footer>
+    </div>

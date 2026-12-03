@@ -1,0 +1,20 @@
+{
+  "name": "wxgw",
+  "version": "0.3.9",
+  "private": true,
+  "description": "万象格物（wxgw）· 数字互动艺术总馆 — 汇集《千峰青绿》《天工榫卯》《幽溟万米》《微芒擒纵》四座博物馆级中文互动艺术展馆",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0",
+    "typescript": "^5.7.3",
+    "vite": "^6.2.0"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  }
+}

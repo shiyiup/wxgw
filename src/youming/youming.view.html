@@ -1,0 +1,285 @@
+<!-- 随滚动深度动态渐变的全屏深海背板 -->
+    <div class="ym-depth-backdrop" id="ym-depth-backdrop" aria-hidden="true"></div>
+
+    <!-- 顶栏 -->
+    <header class="ym-header">
+      <div class="ym-header-inner">
+        <div class="ym-brand-group">
+          <a href="#sec-abyss" class="ym-brand">
+            <span class="pavilion-logo pavilion-logo--youming" aria-hidden="true">
+              <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="22" cy="22" r="20" fill="#041524" stroke="#38d6e0" stroke-width="1.5"/>
+                <circle cx="22" cy="22" r="15.8" stroke="#38d6e0" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="3.2 4.2"/>
+                <path d="M11.8 20.6 C11.8 13.2 16.2 9.4 22 9.4 C27.8 9.4 32.2 13.2 32.2 20.6 C28.6 22.3 15.4 22.3 11.8 20.6 Z" fill="#38d6e0" fill-opacity="0.22" stroke="#6ef2fa" stroke-width="1.45"/>
+                <path d="M15.8 19.6 C16.3 14.5 18.8 12.1 22 12.1 C25.2 12.1 27.7 14.5 28.2 19.6 C25.6 20.7 18.4 20.7 15.8 19.6 Z" fill="#7df6ff" fill-opacity="0.34"/>
+                <path d="M17.8 14.2 Q22 11.8 26.2 14.2" stroke="#dafdff" stroke-opacity="0.88" stroke-width="1.15" stroke-linecap="round"/>
+                <path d="M16.2 22 C15.2 26 17.6 29.2 16 33.4" stroke="#53e3ee" stroke-opacity="0.82" stroke-width="1.1" stroke-linecap="round"/>
+                <path d="M20.2 22.4 C19.4 27 21.4 30.8 20.4 35.6" stroke="#7ef6ff" stroke-width="1.35" stroke-linecap="round"/>
+                <path d="M24.2 22.4 C25.2 26.8 23.2 30.8 24.4 35.2" stroke="#7ef6ff" stroke-width="1.35" stroke-linecap="round"/>
+                <path d="M27.8 22 C28.8 25.8 26.8 29 28.2 33" stroke="#53e3ee" stroke-opacity="0.82" stroke-width="1.1" stroke-linecap="round"/>
+                <circle cx="11.2" cy="13.5" r="1.2" fill="#8df8ff"/>
+                <circle cx="33.4" cy="16.2" r="1.05" fill="#8df8ff" fill-opacity="0.82"/>
+                <circle cx="31.8" cy="30.6" r="1.1" fill="#38d6e0" fill-opacity="0.85"/>
+              </svg>
+            </span>
+            <span>
+              <strong class="ym-brand-title">幽溟万米</strong>
+              <small class="ym-brand-sub">深海极渊与发光生物馆</small>
+            </span>
+          </a>
+        </div>
+
+        <nav class="ym-nav" aria-label="深海展厅导览">
+          <a href="#sec-abyss" class="ym-nav-link is-active">一 · 透光启潜</a>
+          <a href="#sec-creatures" class="ym-nav-link">二 · 发光图鉴</a>
+          <a href="#sec-sonar" class="ym-nav-link">三 · 声呐测绘</a>
+          <a href="#sec-whale" class="ym-nav-link">四 · 鲸歌深渊</a>
+        </nav>
+
+        <div class="ym-header-actions">
+          <div class="ym-theme-switch" role="group" aria-label="实景潜航与声呐测绘切换">
+            <button type="button" class="ym-theme-btn is-active" id="ym-btn-dive">实景潜航</button>
+            <button type="button" class="ym-theme-btn" id="ym-btn-sonar">声呐测绘</button>
+            <span class="ym-theme-slider" aria-hidden="true"></span>
+          </div>
+
+          <button type="button" class="ym-ghost-btn" id="ym-quick-audio" aria-pressed="false">
+            深海鲸歌
+          </button>
+          <button type="button" class="ym-primary-btn" id="ym-open-export">
+            潜航日志导出
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 右侧悬浮实时压强深度计（随页面滚动 0m → 11,000m 连续推演） -->
+    <aside class="ym-depth-gauge" aria-label="实时深潜压强与深度仪表">
+      <div class="ym-gauge-zone" id="ym-gauge-zone">透光带 · 上层海域</div>
+      <div class="ym-gauge-depth">
+        <strong id="ym-gauge-meters">0</strong>
+        <span>米</span>
+      </div>
+      <div class="ym-gauge-bar-track">
+        <div class="ym-gauge-bar-fill" id="ym-gauge-fill"></div>
+      </div>
+      <div class="ym-gauge-metrics">
+        <div>
+          <span>水压</span>
+          <strong id="ym-gauge-pressure">0.1 MPa</strong>
+        </div>
+        <div>
+          <span>水温</span>
+          <strong id="ym-gauge-temp">24.0 °C</strong>
+        </div>
+      </div>
+      <div class="ym-gauge-scale">
+        <span>0m</span>
+        <span>4000m</span>
+        <span>11000m</span>
+      </div>
+    </aside>
+
+    <main>
+      <!-- 首屏：水下丁达尔光束与跟随光标荧光水母 -->
+      <section class="ym-hero" id="sec-abyss">
+        <canvas id="abyss-canvas" class="ym-hero-canvas"></canvas>
+
+        <div class="ym-hero-content">
+          <span class="ym-eyebrow">卷叁 · 马里亚纳海沟沉浸式深潜</span>
+          <h1 class="ym-hero-title">幽溟万米</h1>
+          <p class="ym-hero-lead">
+            阳光于两百米处渐隐，生命却在万米极渊化作幽蓝星火。轻移光标引导荧光水母漫游，点击水域释放生物光脉，向下滚动开启从海面至 11,000 米挑战者深渊的实时下潜。
+          </p>
+          <div class="ym-hero-actions">
+            <a href="#sec-creatures" class="ym-primary-btn">开始下潜探索 ↓</a>
+            <button type="button" class="ym-ghost-btn" id="ym-btn-pulse">释放生物光脉</button>
+            <button type="button" class="ym-ghost-btn" id="ym-btn-hero-export">记录当前潜航</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第二展厅：海洋五层发光生物交互图鉴（吸顶滚轮联动深潜轨道） -->
+      <section class="ym-section ym-creatures-track" id="sec-creatures">
+        <div class="ym-creatures-sticky">
+          <div class="ym-container ym-creatures-inner">
+            <header class="ym-sec-header ym-sec-header--compact">
+              <div>
+                <span class="ym-eyebrow">观测舱壹 · 垂直海洋生态带（滚轮下潜逐层切换）</span>
+                <h2 class="ym-sec-title">深海分层发光生物图鉴</h2>
+              </div>
+              <div class="ym-dive-step-pill" id="ym-dive-step-pill">
+                <span class="ym-step-dot" aria-hidden="true"></span>
+                <span id="ym-step-hint">水层 1 / 5 · 向下滚动下潜至 850 米暮光带</span>
+              </div>
+            </header>
+
+            <div class="ym-catalog-grid">
+              <div class="ym-zone-rail-wrap">
+                <div class="ym-zone-rail" aria-hidden="true">
+                  <div class="ym-zone-rail-fill" id="ym-zone-rail-fill"></div>
+                </div>
+                <div class="ym-zone-list" id="ym-zone-list"></div>
+              </div>
+
+              <div class="ym-specimen-stage">
+                <canvas id="creature-canvas" width="760" height="360"></canvas>
+                <div class="ym-specimen-detail">
+                  <div class="ym-specimen-head">
+                    <div>
+                      <span class="ym-zone-tag" id="ym-cr-zone">透光带 · 120 米</span>
+                      <h3 id="ym-cr-name">黄金海月水母</h3>
+                    </div>
+                    <strong class="ym-cr-latin" id="ym-cr-depth">栖息深界：0 – 200 m</strong>
+                  </div>
+                  <p id="ym-cr-desc"></p>
+                  <div class="ym-cr-stats">
+                    <div>
+                      <span>耐受压强</span>
+                      <strong id="ym-cr-pressure">2.1 MPa</strong>
+                    </div>
+                    <div>
+                      <span>发光光谱</span>
+                      <strong id="ym-cr-glow">青蓝冷荧光 475nm</strong>
+                    </div>
+                    <div>
+                      <span>演化奇技</span>
+                      <strong id="ym-cr-trait">伞缘光敏脉动</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第三展厅：声呐脉冲海底地形扫描仪 -->
+      <section class="ym-section ym-section--deep" id="sec-sonar">
+        <div class="ym-container">
+          <header class="ym-sec-header">
+            <div>
+              <span class="ym-eyebrow">观测舱贰 · 多波束海底测绘</span>
+              <h2 class="ym-sec-title">声呐脉冲地形扫描仪</h2>
+            </div>
+            <p class="ym-sec-lead">
+              在绝对无光的万米海渊，声波是唯一的双眸。点击下方海图任意海域发射主动声呐脉冲，探测潜藏的海山、热液黑烟囱、鲸落遗迹与海沟断层。
+            </p>
+          </header>
+
+          <div class="ym-sonar-shell">
+            <div class="ym-sonar-toolbar">
+              <div class="ym-btn-row">
+                <button type="button" class="ym-primary-btn" id="ym-sonar-ping">发射主动声呐脉冲</button>
+                <button type="button" class="ym-ghost-btn" id="ym-sonar-auto" aria-pressed="true">
+                  自动周期巡测
+                </button>
+                <button type="button" class="ym-ghost-btn" id="ym-sonar-reset">重置海区地形</button>
+              </div>
+              <div class="ym-sonar-readout" id="ym-sonar-readout">
+                已探测地标：0 / 5 · 点击海图扫描
+              </div>
+            </div>
+
+            <div class="ym-sonar-canvas-wrap">
+              <canvas id="sonar-canvas" width="1180" height="480"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第四展厅：纯算法鲸歌与深海声景 -->
+      <section class="ym-section ym-section--abyss" id="sec-whale">
+        <div class="ym-container">
+          <header class="ym-sec-header">
+            <div>
+              <span class="ym-eyebrow">观测舱叁 · 幽溟水声监测</span>
+              <h2 class="ym-sec-title">纯算法鲸歌与深海声景</h2>
+            </div>
+            <p class="ym-sec-lead">
+              纯数学声学实时合成大洋深处的孤寂回响：跨越数百公里的座头鲸滑频长吟、深海耐压舱低频暗流以及清越主动声呐回波。
+            </p>
+          </header>
+
+          <div class="ym-audio-panel">
+            <div class="ym-audio-bar">
+              <button type="button" class="ym-primary-btn" id="ym-audio-toggle">开启深海听音</button>
+              <span id="ym-audio-status">水听器待机 · 点击开启深海鲸歌与暗流声景</span>
+            </div>
+            <div class="ym-audio-grid">
+              <label class="ym-audio-card">
+                <div class="ym-audio-top">
+                  <span>座头鲸远吟</span>
+                  <strong id="ym-val-whale">62%</strong>
+                </div>
+                <input type="range" id="ym-sl-whale" min="0" max="100" value="62" />
+                <small>缓慢滑频复音叠加深海混响延迟</small>
+              </label>
+
+              <label class="ym-audio-card">
+                <div class="ym-audio-top">
+                  <span>极渊暗流压强</span>
+                  <strong id="ym-val-rumble">48%</strong>
+                </div>
+                <input type="range" id="ym-sl-rumble" min="0" max="100" value="48" />
+                <small>超低通深水浑厚潜流基底</small>
+              </label>
+
+              <label class="ym-audio-card">
+                <div class="ym-audio-top">
+                  <span>主动声呐回波</span>
+                  <strong id="ym-val-ping">40%</strong>
+                </div>
+                <input type="range" id="ym-sl-ping" min="0" max="100" value="40" />
+                <small>周期性 1320Hz 声呐探针脉冲</small>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="ym-footer">
+      <div class="ym-container ym-footer-inner">
+        <span>幽溟万米 · 深海极渊与发光生物馆（挑战者深渊 11,000m 抵达）</span>
+        <div class="ym-btn-row">
+          <button type="button" class="ym-primary-btn" id="ym-footer-export">导出专属潜航日志</button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- 高清潜航科考日志导出弹窗 -->
+    <div class="ym-modal-backdrop" id="ym-export-modal" hidden role="dialog" aria-modal="true">
+      <div class="ym-modal-shell">
+        <header class="ym-modal-head">
+          <div>
+            <span class="ym-eyebrow">极渊深潜档案馆</span>
+            <h2>专属高清潜航科考日志导出（2400 × 1500）</h2>
+          </div>
+          <button type="button" class="ym-close-btn" id="ym-close-export" aria-label="关闭">✕</button>
+        </header>
+        <div class="ym-modal-body">
+          <div class="ym-preview-box">
+            <canvas id="ym-export-preview" width="1200" height="750"></canvas>
+          </div>
+          <form class="ym-export-form" id="ym-export-form">
+            <label>
+              <span>深潜器代号</span>
+              <input type="text" id="ym-log-vessel" maxlength="16" value="幽溟号 · DSV-11000" />
+            </label>
+            <label>
+              <span>主潜航员署名</span>
+              <input type="text" id="ym-log-pilot" maxlength="12" value="深海观测员" />
+            </label>
+            <label>
+              <span>潜航科考手记</span>
+              <textarea id="ym-log-note" rows="3" maxlength="80">自透光表层直下挑战者深渊，舷窗外荧光水母如星火浮动，声呐绘出海底热液烟囱奇观。</textarea>
+            </label>
+            <div class="ym-btn-row ym-modal-actions">
+              <button type="button" class="ym-ghost-btn" id="ym-cancel-export">返回观测舱</button>
+              <button type="submit" class="ym-primary-btn">下载高清科考日志（PNG）</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>

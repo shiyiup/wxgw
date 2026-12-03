@@ -1,0 +1,620 @@
+<!-- 全站宣纸/绢本微肌理叠层，通过 SVG 滤镜实现轻盈纸纹 -->
+    <svg class="sr-only" aria-hidden="true">
+      <defs>
+        <filter id="paper-grain-filter" x="0%" y="0%" width="100%" height="100%">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.82"
+            numOctaves="3"
+            stitchTiles="stitch"
+          />
+          <feColorMatrix type="saturate" values="0" />
+        </filter>
+      </defs>
+    </svg>
+    <div class="paper-overlay" aria-hidden="true"></div>
+
+    <!-- 顶部御览展馆导航 -->
+    <header class="site-header" id="site-header">
+      <div class="header-inner">
+        <div class="header-brand-group">
+          <a href="#gallery-landscape" class="brand-mark" aria-label="返回首屏青绿山水长卷">
+            <span class="pavilion-logo pavilion-logo--qinglv" aria-hidden="true">
+              <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="2" y="2" width="40" height="40" rx="9" fill="#132b2c" stroke="#cfa968" stroke-width="1.5"/>
+                <circle cx="30.5" cy="12.5" r="6.4" fill="#e8c37a" fill-opacity="0.18"/>
+                <circle cx="30.5" cy="12.5" r="3.6" fill="#d9583b"/>
+                <path d="M5.5 27.5 Q12 18 19 23.2 T33 19.5 L38.5 24.5 L38.5 31.5 L5.5 31.5 Z" fill="#2c7a78" fill-opacity="0.88"/>
+                <path d="M5.5 31.5 L14.8 14.2 L23.2 26.8 L29.4 19.4 L38.5 30.2 L38.5 34.2 Q38.5 38.5 34.2 38.5 L9.8 38.5 Q5.5 38.5 5.5 34.2 Z" fill="#1c5c52"/>
+                <path d="M14.8 14.2 L18.8 23.6 L15.6 26.2 L12.2 21.8 Z" fill="#63bfa6" fill-opacity="0.72"/>
+                <path d="M29.4 19.4 L32.2 24.8 L29.5 26.5 L27.6 23.2 Z" fill="#52ab95" fill-opacity="0.62"/>
+                <path d="M16.9 21 Q18 25.2 17.5 30.2" stroke="#e7faf4" stroke-width="1.35" stroke-linecap="round"/>
+                <path d="M9.5 33.4 Q15.8 31.7 22 33.4 T34.5 33.4" stroke="#e4c587" stroke-opacity="0.82" stroke-width="1.15" stroke-linecap="round"/>
+                <path d="M13 36.4 Q22 35.1 31 36.4" stroke="#7dd4be" stroke-opacity="0.58" stroke-width="1" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-title">千峰青绿</span>
+              <span class="brand-subtitle">动态丹青与山水造境馆</span>
+            </span>
+          </a>
+        </div>
+
+        <nav class="main-nav" aria-label="展厅导览">
+          <a href="#gallery-landscape" class="nav-link is-active" data-section="gallery-landscape">
+            <span class="nav-index">卷一</span>
+            <span>观山造境</span>
+          </a>
+          <a href="#gallery-pigment" class="nav-link" data-section="gallery-pigment">
+            <span class="nav-index">卷二</span>
+            <span>矿石研色</span>
+          </a>
+          <a href="#gallery-studio" class="nav-link" data-section="gallery-studio">
+            <span class="nav-index">卷三</span>
+            <span>生宣画案</span>
+          </a>
+          <a href="#gallery-soundscape" class="nav-link" data-section="gallery-soundscape">
+            <span class="nav-index">卷四</span>
+            <span>听风雅集</span>
+          </a>
+        </nav>
+
+        <div class="header-actions">
+          <!-- 绢本青绿 / 寒江夜墨 整页同步交叉淡化切换器 -->
+          <div class="theme-switcher" role="group" aria-label="境域昼夜切换">
+            <button
+              type="button"
+              class="theme-btn is-active"
+              id="btn-theme-qinglv"
+              data-theme-target="qinglv"
+              aria-pressed="true"
+            >
+              绢本青绿
+            </button>
+            <button
+              type="button"
+              class="theme-btn"
+              id="btn-theme-yemo"
+              data-theme-target="yemo"
+              aria-pressed="false"
+            >
+              寒江夜墨
+            </button>
+            <span class="theme-indicator" aria-hidden="true"></span>
+          </div>
+
+          <button
+            type="button"
+            class="icon-pill-btn"
+            id="btn-quick-audio"
+            aria-pressed="false"
+            title="开启或静音自然声景"
+          >
+            <span class="sound-bars" aria-hidden="true">
+              <i></i><i></i><i></i>
+            </span>
+            <span class="btn-label" id="quick-audio-label">听风</span>
+          </button>
+
+          <button type="button" class="primary-seal-btn" id="btn-open-export">
+            <span>题跋装裱</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- 第一展厅：首屏实时分形动态青绿山水长卷 -->
+      <section class="hero-gallery" id="gallery-landscape" aria-label="实时分形青绿山水长卷">
+        <canvas id="landscape-canvas" class="landscape-canvas"></canvas>
+
+        <!-- 卷首传统竖排题签 -->
+        <div class="hero-inscriptions" aria-hidden="false">
+          <div class="vertical-plaque">
+            <h1 class="plaque-title">千峰青绿</h1>
+            <p class="plaque-verse" id="hero-poem-line">烟岚随指散 · 碧水点波生</p>
+            <span class="seal-stamp-vertical" id="hero-realm-seal">绢本青绿</span>
+          </div>
+        </div>
+
+        <!-- 右上角实时观象铭牌 -->
+        <aside class="hero-telemetry" aria-label="当前山川天象">
+          <div class="telemetry-row">
+            <span class="telemetry-label">时辰</span>
+            <strong class="telemetry-value" id="hud-shichen">辰时 · 朝暾初照</strong>
+          </div>
+          <div class="telemetry-row">
+            <span class="telemetry-label">天象</span>
+            <strong class="telemetry-value" id="hud-weather">晴岚</strong>
+          </div>
+          <div class="telemetry-tip">轻拂山腰可拨雾见峰 · 点划江面可激起墨涟</div>
+        </aside>
+
+        <!-- 底部悬浮绢纱推演控制栏 -->
+        <div class="hero-dock">
+          <div class="dock-group dock-group--time">
+            <div class="dock-label-row">
+              <label for="time-slider" class="dock-label">十二时辰推演</label>
+              <button
+                type="button"
+                class="mini-toggle-btn is-active"
+                id="btn-time-auto"
+                aria-pressed="true"
+              >
+                光阴流转
+              </button>
+            </div>
+            <div class="time-slider-wrap">
+              <input
+                type="range"
+                id="time-slider"
+                min="0"
+                max="24"
+                step="0.05"
+                value="8.5"
+                aria-label="调整时辰"
+              />
+              <div class="shichen-ticks" aria-hidden="true">
+                <span>子</span>
+                <span>寅</span>
+                <span>辰</span>
+                <span>午</span>
+                <span>申</span>
+                <span>戌</span>
+                <span>子</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="dock-divider" aria-hidden="true"></div>
+
+          <div class="dock-group dock-group--weather">
+            <span class="dock-label">四象晴雨</span>
+            <div class="segmented-bar" role="group" aria-label="切换天气">
+              <button type="button" class="seg-btn is-active" data-weather="clear">晴岚</button>
+              <button type="button" class="seg-btn" data-weather="mist">烟雾</button>
+              <button type="button" class="seg-btn" data-weather="rain">潇雨</button>
+              <button type="button" class="seg-btn" data-weather="snow">寒雪</button>
+            </div>
+          </div>
+
+          <div class="dock-divider" aria-hidden="true"></div>
+
+          <div class="dock-group dock-group--actions">
+            <button type="button" class="ghost-btn" id="btn-scroll-roam" aria-pressed="true">
+              长卷缓行
+            </button>
+            <button type="button" class="ghost-btn" id="btn-reseed-peaks">
+              另起新峰
+            </button>
+            <button type="button" class="accent-btn" id="btn-hero-export">
+              收此胜景
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第二展厅：矿石颜料研色调色台 -->
+      <section class="museum-section" id="gallery-pigment" aria-labelledby="heading-pigment">
+        <div class="section-container">
+          <header class="section-header">
+            <div class="section-title-block">
+              <span class="section-eyebrow">卷二 · 丹青格物</span>
+              <h2 class="section-title" id="heading-pigment">矿石颜料研色调色台</h2>
+            </div>
+            <p class="section-lead">
+              宋人设色，采石淘澄，入胶研细，方得千年不褪之色。择一至三味古矿原石入钵，于研钵内划圈细研，即可调成传世青绿复色，直入生宣画案挥毫。
+            </p>
+          </header>
+
+          <div class="pigment-workbench">
+            <!-- 左栏：八大古法矿石标本匣 -->
+            <div class="pigment-specimens-panel">
+              <div class="panel-header-inline">
+                <h3 class="panel-title">古法矿石标本匣</h3>
+                <span class="panel-note">点击添石入钵</span>
+              </div>
+              <div class="specimen-grid" id="specimen-grid"></div>
+            </div>
+
+            <!-- 中栏：交互式青瓷研钵 -->
+            <div class="mortar-stage-panel">
+              <div class="mortar-header">
+                <div>
+                  <h3 class="panel-title">青瓷研色钵</h3>
+                  <p class="mortar-hint" id="mortar-status-text">
+                    请按住鼠标于钵内画圈研磨，或择左侧原石入钵
+                  </p>
+                </div>
+                <div class="fineness-meter">
+                  <span class="fineness-label">研细度</span>
+                  <div class="fineness-track">
+                    <div class="fineness-fill" id="fineness-fill"></div>
+                  </div>
+                  <strong class="fineness-stage" id="fineness-stage">初碎</strong>
+                </div>
+              </div>
+
+              <div class="mortar-canvas-wrap">
+                <canvas
+                  id="mortar-canvas"
+                  class="mortar-canvas"
+                  width="460"
+                  height="460"
+                  aria-label="交互式矿石研磨画布"
+                ></canvas>
+              </div>
+
+              <div class="mortar-actions">
+                <button type="button" class="ghost-btn" id="btn-add-glue">点水入胶</button>
+                <button type="button" class="accent-btn" id="btn-auto-grind">
+                  慢火自动研细
+                </button>
+                <button type="button" class="ghost-btn" id="btn-clear-mortar">洗钵重置</button>
+              </div>
+            </div>
+
+            <!-- 右栏：本案特调色卡与入笔衔接 -->
+            <div class="pigment-recipe-panel">
+              <div class="panel-header-inline">
+                <h3 class="panel-title">本案特调色卡</h3>
+                <span class="panel-note" id="recipe-hex-code">#2A6457</span>
+              </div>
+
+              <div class="mixed-swatch-card" id="mixed-swatch-card">
+                <div class="mixed-swatch-preview" id="mixed-swatch-preview">
+                  <span class="mixed-swatch-seal">特调</span>
+                </div>
+                <div class="mixed-swatch-meta">
+                  <h4 class="mixed-color-name" id="mixed-color-name">苍岚石绿</h4>
+                  <p class="mixed-color-desc" id="mixed-color-desc">
+                    石青与石绿相合，清雅沉厚，最宜叠染远岫峰巅。
+                  </p>
+                </div>
+              </div>
+
+              <div class="recipe-breakdown">
+                <h4 class="sub-panel-title">钵内矿料配比</h4>
+                <ul class="ingredient-list" id="ingredient-list"></ul>
+              </div>
+
+              <div class="recipe-cta-group">
+                <button type="button" class="primary-seal-btn full-width" id="btn-send-to-studio">
+                  蘸此色入生宣画案
+                </button>
+                <button type="button" class="ghost-btn full-width" id="btn-save-swatch">
+                  收存至个人色碟
+                </button>
+              </div>
+
+              <div class="saved-swatches-block">
+                <div class="panel-header-inline">
+                  <h4 class="sub-panel-title">个人色碟（点击选用）</h4>
+                  <span class="panel-note" id="saved-swatch-count">0 / 8</span>
+                </div>
+                <div class="saved-swatches-grid" id="saved-swatches-grid"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第三展厅：宣纸水墨晕染画案 -->
+      <section class="museum-section museum-section--alt" id="gallery-studio" aria-labelledby="heading-studio">
+        <div class="section-container">
+          <header class="section-header">
+            <div class="section-title-block">
+              <span class="section-eyebrow">卷三 · 笔墨生发</span>
+              <h2 class="section-title" id="heading-studio">宣纸水墨晕染画案</h2>
+            </div>
+            <p class="section-lead">
+              模拟生宣纸纤维毛细渗化与行笔提按飞白。落笔顿挫处浓墨自化氤氲边缘，疾行处显干笔皴擦之趣；可随时蘸取研色台自研矿石重彩，题跋落印装裱成卷。
+            </p>
+          </header>
+
+          <div class="studio-shell">
+            <!-- 文房工具栏 -->
+            <div class="studio-toolbar">
+              <div class="tool-cluster">
+                <span class="tool-cluster-label">笔毫</span>
+                <div class="segmented-bar" id="brush-type-group" role="group" aria-label="选择毛笔类型">
+                  <button type="button" class="seg-btn is-active" data-brush="jianhao">兼毫勾勒</button>
+                  <button type="button" class="seg-btn" data-brush="yanghao">羊毫晕染</button>
+                  <button type="button" class="seg-btn" data-brush="kubi">枯笔皴擦</button>
+                  <button type="button" class="seg-btn" data-brush="diantai">点苔碎笔</button>
+                </div>
+              </div>
+
+              <div class="tool-cluster tool-cluster--sliders">
+                <label class="slider-chip">
+                  <span>笔锋</span>
+                  <input type="range" id="studio-size" min="4" max="54" value="18" />
+                  <em id="studio-size-val">18</em>
+                </label>
+                <label class="slider-chip">
+                  <span>水润晕染</span>
+                  <input type="range" id="studio-wetness" min="0" max="100" value="64" />
+                  <em id="studio-wetness-val">64%</em>
+                </label>
+                <label class="slider-chip">
+                  <span>墨色浓淡</span>
+                  <input type="range" id="studio-density" min="15" max="100" value="78" />
+                  <em id="studio-density-val">浓</em>
+                </label>
+              </div>
+
+              <div class="tool-cluster tool-cluster--actions">
+                <button type="button" class="ghost-btn" id="btn-studio-guide" aria-pressed="false">
+                  宋画浅稿
+                </button>
+                <button type="button" class="ghost-btn" id="btn-studio-undo">回退</button>
+                <button type="button" class="ghost-btn" id="btn-studio-clear">换新纸</button>
+                <button type="button" class="primary-seal-btn" id="btn-studio-export">
+                  装裱此画
+                </button>
+              </div>
+            </div>
+
+            <!-- 快捷丹青色碟条 -->
+            <div class="studio-palette-bar">
+              <span class="palette-bar-label">
+                当前蘸色：<strong id="studio-active-color-name">徽州松烟</strong>
+              </span>
+              <div class="studio-swatches" id="studio-palette-swatches" role="group" aria-label="选择画案颜料"></div>
+            </div>
+
+            <!-- 宣纸画案主体 -->
+            <div class="studio-desk-frame">
+              <div class="studio-canvas-stage" id="studio-canvas-stage">
+                <canvas
+                  id="studio-guide-canvas"
+                  class="studio-layer studio-layer--guide"
+                  aria-hidden="true"
+                ></canvas>
+                <canvas
+                  id="studio-ink-canvas"
+                  class="studio-layer studio-layer--ink"
+                  aria-label="宣纸水墨晕染画布"
+                ></canvas>
+                <div class="studio-watermark" aria-hidden="true">
+                  <span>生宣 · 提按生发</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第四展厅：纯算法风雨溪流声景雅集 -->
+      <section class="museum-section" id="gallery-soundscape" aria-labelledby="heading-soundscape">
+        <div class="section-container">
+          <header class="section-header">
+            <div class="section-title-block">
+              <span class="section-eyebrow">卷四 · 籁音入画</span>
+              <h2 class="section-title" id="heading-soundscape">纯算法风雨溪流声景</h2>
+            </div>
+            <p class="section-lead">
+              不倚任何预录音频样本，完全由浏览器声学合成引擎实时运算松风穿林、细雨打篷、山涧清泉与五声远琴泛音，且可与首屏画境晴雨流转自动应和。
+            </p>
+          </header>
+
+          <div class="soundscape-panel">
+            <div class="soundscape-stage">
+              <canvas
+                id="audio-visualizer"
+                class="audio-visualizer"
+                width="960"
+                height="210"
+                aria-label="声景墨韵波形图"
+              ></canvas>
+
+              <div class="soundscape-master-bar">
+                <div class="master-left">
+                  <button type="button" class="primary-seal-btn" id="btn-audio-toggle">
+                    启声听岚
+                  </button>
+                  <label class="switch-label">
+                    <input type="checkbox" id="chk-audio-sync" checked />
+                    <span class="switch-track"></span>
+                    <span>随首屏晴雨时辰自动应和</span>
+                  </label>
+                </div>
+
+                <div class="preset-pills" role="group" aria-label="声景意境预设">
+                  <button type="button" class="ghost-btn" data-sound-preset="breeze">松风朗日</button>
+                  <button type="button" class="ghost-btn" data-sound-preset="rain">烟雨江南</button>
+                  <button type="button" class="ghost-btn" data-sound-preset="night">寒江独钓</button>
+                  <button type="button" class="ghost-btn" data-sound-preset="stream">空山清泉</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="sound-channels-grid">
+              <div class="sound-channel-card">
+                <div class="channel-top">
+                  <span class="channel-badge">风</span>
+                  <div>
+                    <h3 class="channel-name">松风穿林</h3>
+                    <p class="channel-desc">粉红噪声动态带通滤波，模拟松涛起伏</p>
+                  </div>
+                  <strong class="channel-val" id="val-wind">45%</strong>
+                </div>
+                <input type="range" id="slider-wind" min="0" max="100" value="45" aria-label="松风音量" />
+              </div>
+
+              <div class="sound-channel-card">
+                <div class="channel-top">
+                  <span class="channel-badge">雨</span>
+                  <div>
+                    <h3 class="channel-name">檐雨潇潇</h3>
+                    <p class="channel-desc">双级高通雨幕叠加微观水滴脉冲</p>
+                  </div>
+                  <strong class="channel-val" id="val-rain">12%</strong>
+                </div>
+                <input type="range" id="slider-rain" min="0" max="100" value="12" aria-label="落雨音量" />
+              </div>
+
+              <div class="sound-channel-card">
+                <div class="channel-top">
+                  <span class="channel-badge">泉</span>
+                  <div>
+                    <h3 class="channel-name">山涧清泉</h3>
+                    <p class="channel-desc">多共振峰随机气泡流与涧石水声</p>
+                  </div>
+                  <strong class="channel-val" id="val-stream">38%</strong>
+                </div>
+                <input type="range" id="slider-stream" min="0" max="100" value="38" aria-label="溪流音量" />
+              </div>
+
+              <div class="sound-channel-card">
+                <div class="channel-top">
+                  <span class="channel-badge">琴</span>
+                  <div>
+                    <h3 class="channel-name">远山古琴</h3>
+                    <p class="channel-desc">五声音阶宫商角徵羽阻尼泛音散弹</p>
+                  </div>
+                  <strong class="channel-val" id="val-guqin">34%</strong>
+                </div>
+                <input type="range" id="slider-guqin" min="0" max="100" value="34" aria-label="古琴泛音音量" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 博物馆典藏页脚 -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-colophon">
+          <span class="seal-badge seal-badge--bai" aria-hidden="true">造境</span>
+          <div>
+            <p class="footer-title">千峰青绿 · 动态丹青与山水造境馆</p>
+            <p class="footer-meta">
+              纯算法实时分形渲染 · 矿石物理研色 · 生宣毛细晕染 · 声学合成造境 · 传统手卷装裱典藏
+            </p>
+          </div>
+        </div>
+        <div class="footer-actions">
+          <button type="button" class="ghost-btn" id="btn-footer-export">定制题跋手卷导出</button>
+          <a href="#gallery-landscape" class="ghost-btn">重登首峰</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- 高清长卷装裱、题跋与印章导出弹窗 -->
+    <div
+      class="modal-backdrop"
+      id="export-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="export-modal-title"
+      hidden
+    >
+      <div class="export-modal-shell">
+        <header class="modal-header">
+          <div>
+            <span class="section-eyebrow">典藏装裱坊</span>
+            <h2 class="modal-title" id="export-modal-title">自定义题跋印章与高清长卷导出</h2>
+          </div>
+          <button type="button" class="modal-close-btn" id="btn-close-export" aria-label="关闭装裱弹窗">
+            ✕
+          </button>
+        </header>
+
+        <div class="export-modal-body">
+          <!-- 左侧：实时装裱长卷预览 -->
+          <div class="export-preview-stage">
+            <div class="preview-frame-caption">
+              <span>传统手卷实时预览（导出分辨率 2880 × 1260 高清无损）</span>
+              <span id="export-source-tag">画心：实时分形青绿长卷</span>
+            </div>
+            <div class="preview-canvas-holder">
+              <canvas id="export-preview-canvas" width="1440" height="630"></canvas>
+            </div>
+          </div>
+
+          <!-- 右侧：装裱题跋与篆印配置表单 -->
+          <form class="export-config-form" id="export-config-form">
+            <div class="form-field">
+              <span class="field-label">画心来源</span>
+              <div class="segmented-bar" id="export-source-group">
+                <button type="button" class="seg-btn is-active" data-export-source="landscape">
+                  首屏山水
+                </button>
+                <button type="button" class="seg-btn" data-export-source="studio">
+                  生宣画案
+                </button>
+                <button type="button" class="seg-btn" data-export-source="blend">
+                  山水叠丹青
+                </button>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <span class="field-label">装裱绫色</span>
+              <div class="segmented-bar" id="export-silk-group">
+                <button type="button" class="seg-btn is-active" data-silk="antique">
+                  古绢米金
+                </button>
+                <button type="button" class="seg-btn" data-silk="celadon">
+                  玉青锦绫
+                </button>
+                <button type="button" class="seg-btn" data-silk="obsidian">
+                  寒江玄绫
+                </button>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <label class="form-field">
+                <span class="field-label">引首题额（2-4字）</span>
+                <input type="text" id="input-scroll-title" maxlength="6" value="千峰青绿" />
+              </label>
+              <label class="form-field">
+                <span class="field-label">干支纪年</span>
+                <input type="text" id="input-scroll-date" maxlength="12" value="岁次丙午仲冬" />
+              </label>
+            </div>
+
+            <label class="form-field">
+              <div class="field-label-row">
+                <span class="field-label">竖排题跋诗文</span>
+                <button type="button" class="inline-link-btn" id="btn-random-poem">换一首雅题</button>
+              </div>
+              <textarea id="input-scroll-poem" rows="3" maxlength="80">远岫浮青霭，寒江映碧空。轻舟随雾去，一笔揽千峰。</textarea>
+            </label>
+
+            <div class="form-row-2">
+              <label class="form-field">
+                <span class="field-label">落款名号</span>
+                <input type="text" id="input-scroll-author" maxlength="10" value="青岚居士题" />
+              </label>
+              <label class="form-field">
+                <span class="field-label">篆刻印文（2-4字）</span>
+                <input type="text" id="input-seal-text" maxlength="4" value="千峰馆印" />
+              </label>
+            </div>
+
+            <div class="form-field">
+              <span class="field-label">印章刻法</span>
+              <div class="segmented-bar" id="export-seal-style-group">
+                <button type="button" class="seg-btn is-active" data-seal-style="zhu">
+                  朱文印（阳刻）
+                </button>
+                <button type="button" class="seg-btn" data-seal-style="bai">
+                  白文印（阴刻）
+                </button>
+              </div>
+            </div>
+
+            <div class="modal-footer-actions">
+              <button type="button" class="ghost-btn" id="btn-cancel-export">返回展厅</button>
+              <button type="submit" class="primary-seal-btn" id="btn-download-scroll">
+                下载高清长卷（PNG）
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>

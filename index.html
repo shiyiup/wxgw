@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>万象格物 · 数字互动艺术总馆</title>
+    <meta
+      name="description"
+      content="万象格物数字互动艺术总馆：汇集《千峰青绿》《天工榫卯》《幽溟万米》《微芒擒纵》四座博物馆级中文互动艺术展馆，支持哈希路由直达各馆。"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@300;400;500;600;700&family=ZCOOL+XiaoWei&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+    <style>
+      html, body { margin: 0; background: #080c12; color: #eef1f4; }
+    </style>
+    <script>
+      (function () {
+        var map = {
+          hub: '#080c12',
+          qinglv: '#162728',
+          sunmao: '#16100c',
+          youming: '#04121f',
+          qinzong: '#0a0b0f',
+        };
+        var raw = (window.location.hash || '')
+          .replace(/^#/, '')
+          .split('?')[0]
+          .replace(/^\/+|\/+$/g, '')
+          .replace(/\.html$/i, '')
+          .toLowerCase();
+        var key = map[raw] ? raw : 'hub';
+        document.documentElement.setAttribute('data-curtain-entering', '1');
+        document.documentElement.setAttribute('data-initial-pavilion', key);
+        document.documentElement.style.setProperty('--curtain-entering-bg', map[key]);
+      })();
+    </script>
+    <link rel="stylesheet" href="/src/styles/transition.css" />
+    <link rel="stylesheet" href="/src/styles/experience.css" />
+    <style id="pavilion-active-style"></style>
+  </head>
+  <body>
+    <!-- 全站单页跨馆柔和渐进启幕转场帷幕 -->
+    <div id="pavilion-curtain" class="pavilion-curtain" data-curtain-theme="hub" aria-hidden="true">
+      <div class="curtain-inner">
+        <span class="curtain-seal" aria-hidden="true">
+          <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="2" y="2" width="40" height="40" rx="9" fill="#141922" stroke="#cfa968" stroke-width="1.5"/>
+            <rect x="5.5" y="5.5" width="33" height="33" rx="6" stroke="#cfa968" stroke-opacity="0.32" stroke-width="0.9"/>
+            <circle cx="22" cy="22" r="11.5" stroke="#cfa968" stroke-opacity="0.55" stroke-width="1.1"/>
+            <path d="M22 7.5 L25.6 18.4 L36.5 22 L25.6 25.6 L22 36.5 L18.4 25.6 L7.5 22 L18.4 18.4 Z" fill="#cfa968" fill-opacity="0.18" stroke="#e6c483" stroke-width="1.25" stroke-linejoin="round"/>
+            <circle cx="22" cy="22" r="4.2" fill="#b4372a" stroke="#f5dfae" stroke-width="1.1"/>
+            <circle cx="22" cy="22" r="1.4" fill="#fff4df"/>
+          </svg>
+        </span>
+        <span class="curtain-vol">归返总展厅</span>
+        <h2 class="curtain-title">万象格物</h2>
+        <p class="curtain-poem">正在铺展数字互动艺术展馆 · 请稍候…</p>
+        <div class="curtain-progress-track">
+          <div class="curtain-progress-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 单页哈希路由动态展馆挂载容器 -->
+    <div id="app-root"></div>
+
+    <!-- 全局雅致轻提示 -->
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+    <script type="module" src="/src/app.ts"></script>
+  </body>
+</html>

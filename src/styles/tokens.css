@@ -1,0 +1,178 @@
+/* ==========================================================================
+   《千峰青绿》双境域美学令牌系统
+   支持「绢本青绿」与「寒江夜墨」整页同步平滑交叉淡化
+   ========================================================================== */
+
+:root {
+  /* 传统书卷字体栈 */
+  --font-display: 'Ma Shan Zheng', 'Kaiti SC', 'STKaiti', 'KaiTi', serif;
+  --font-serif: 'Noto Serif SC', 'ZCOOL XiaoWei', 'Songti SC', 'STSong', 'SimSun', serif;
+  --font-mono: 'Noto Serif SC', 'Consolas', monospace;
+
+  /* 统一交叉淡化动效时长（与 Canvas themeMix 动画保持同步） */
+  --theme-transition: 850ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* 绢本青绿（默认昼境） */
+  --bg-page: #f2ead8;
+  --bg-page-alt: #e9dec6;
+  --bg-surface: rgba(250, 245, 232, 0.86);
+  --bg-surface-solid: #f7f1e3;
+  --bg-surface-elevated: rgba(255, 251, 241, 0.94);
+  --bg-dock: rgba(247, 240, 224, 0.78);
+  --bg-inset: rgba(226, 214, 187, 0.56);
+
+  --ink-primary: #1f2b2a;
+  --ink-secondary: #4a5955;
+  --ink-muted: #768078;
+
+  --accent-primary: #215a5e;
+  --accent-secondary: #2f7058;
+  --accent-ochre: #9d5e37;
+  --accent-gold: #b89146;
+  --seal-red: #a73428;
+  --seal-red-hover: #8e281d;
+
+  --border-subtle: rgba(45, 68, 63, 0.14);
+  --border-strong: rgba(45, 68, 63, 0.28);
+  --border-gold: rgba(184, 145, 70, 0.42);
+
+  --shadow-soft: 0 12px 34px rgba(34, 46, 40, 0.08);
+  --shadow-card: 0 20px 48px rgba(31, 44, 39, 0.11);
+  --shadow-modal: 0 32px 84px rgba(18, 25, 23, 0.34);
+
+  --paper-grain-opacity: 0.055;
+  --header-height: 70px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+}
+
+/* 寒江夜墨（夜境） */
+html[data-theme='yemo'] {
+  --bg-page: #0c1218;
+  --bg-page-alt: #111a23;
+  --bg-surface: rgba(19, 28, 37, 0.84);
+  --bg-surface-solid: #141e28;
+  --bg-surface-elevated: rgba(24, 35, 46, 0.94);
+  --bg-dock: rgba(13, 21, 29, 0.78);
+  --bg-inset: rgba(9, 15, 22, 0.68);
+
+  --ink-primary: #e4ebf0;
+  --ink-secondary: #a7b7c4;
+  --ink-muted: #748797;
+
+  --accent-primary: #63a4b0;
+  --accent-secondary: #539784;
+  --accent-ochre: #c68b59;
+  --accent-gold: #d2b270;
+  --seal-red: #c24236;
+  --seal-red-hover: #d85245;
+
+  --border-subtle: rgba(186, 212, 226, 0.13);
+  --border-strong: rgba(186, 212, 226, 0.28);
+  --border-gold: rgba(210, 178, 112, 0.38);
+
+  --shadow-soft: 0 14px 36px rgba(0, 0, 0, 0.34);
+  --shadow-card: 0 22px 54px rgba(0, 0, 0, 0.45);
+  --shadow-modal: 0 36px 96px rgba(0, 0, 0, 0.68);
+
+  --paper-grain-opacity: 0.04;
+}
+
+/* 基础重置 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* 境域切换瞬间整页所有组件同步以完全一致的贝塞尔曲线交叉淡化 */
+html.theme-syncing,
+html.theme-syncing *,
+html.theme-syncing *::before,
+html.theme-syncing *::after {
+  transition:
+    background-color 850ms cubic-bezier(0.4, 0, 0.2, 1),
+    color 850ms cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 850ms cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 850ms cubic-bezier(0.4, 0, 0.2, 1),
+    fill 850ms cubic-bezier(0.4, 0, 0.2, 1),
+    stroke 850ms cubic-bezier(0.4, 0, 0.2, 1),
+    transform 850ms cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-serif);
+  color: var(--ink-primary);
+  background-color: var(--bg-page);
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition:
+    background-color var(--theme-transition),
+    color var(--theme-transition);
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 仅屏幕阅读器可见 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* 全站宣纸微纹理覆盖 */
+.paper-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  opacity: var(--paper-grain-opacity);
+  filter: url(#paper-grain-filter);
+  mix-blend-mode: multiply;
+  transition: opacity var(--theme-transition);
+}
+
+html[data-theme='yemo'] .paper-overlay {
+  mix-blend-mode: screen;
+}
+
+/* 优雅的定制滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-page-alt);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-primary);
+}

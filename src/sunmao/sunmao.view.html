@@ -1,0 +1,335 @@
+<!-- 顶部展馆导航 -->
+    <header class="sm-header">
+      <div class="sm-header-inner">
+        <div class="sm-brand-group">
+          <a href="#sec-dougong" class="sm-brand">
+            <span class="pavilion-logo pavilion-logo--sunmao" aria-hidden="true">
+              <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="2" y="2" width="40" height="40" rx="9" fill="#1d130d" stroke="#d99b52" stroke-width="1.5"/>
+                <path d="M6.2 11.8 Q22 15.2 37.8 11.8 L36.6 15.3 Q22 18.2 7.4 15.3 Z" fill="#ecc07b"/>
+                <path d="M10.2 16.5 L14.4 16.5 L13.7 19.4 L10.9 19.4 Z" fill="#c98440"/>
+                <path d="M19.8 17.2 L24.2 17.2 L23.6 19.8 L20.4 19.8 Z" fill="#c98440"/>
+                <path d="M29.6 16.5 L33.8 16.5 L33.1 19.4 L30.3 19.4 Z" fill="#c98440"/>
+                <path d="M8.8 20.2 L35.2 20.2 L33.6 23.6 L10.4 23.6 Z" fill="#e0aa60"/>
+                <path d="M13 24.4 L31 24.4 L29.6 27.6 L14.4 27.6 Z" fill="#be783a"/>
+                <path d="M15.4 28.4 L28.6 28.4 L26.3 34.4 L17.7 34.4 Z" fill="#d99b52"/>
+                <rect x="20.4" y="28.4" width="3.2" height="2.7" rx="0.4" fill="#1d130d"/>
+                <rect x="19" y="35.1" width="6" height="3.8" rx="0.8" fill="#8f5427"/>
+                <path d="M12.5 22 L15.5 22 M28.5 22 L31.5 22" stroke="#1d130d" stroke-opacity="0.45" stroke-width="1" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span>
+              <strong class="sm-brand-title">天工榫卯</strong>
+              <small class="sm-brand-sub">东方古建营造交互馆</small>
+            </span>
+          </a>
+        </div>
+
+        <nav class="sm-nav" aria-label="古建展厅导航">
+          <a href="#sec-dougong" class="sm-nav-link is-active">一 · 斗拱拆解</a>
+          <a href="#sec-joinery" class="sm-nav-link">二 · 榫卯试装</a>
+          <a href="#sec-roof" class="sm-nav-link">三 · 举折力学</a>
+          <a href="#sec-sound" class="sm-nav-link">四 · 檐铃木作</a>
+        </nav>
+
+        <div class="sm-header-actions">
+          <div class="sm-theme-switch" role="group" aria-label="暮阁烛影与营造白描切换">
+            <button type="button" class="sm-theme-btn is-active" id="sm-btn-zhuying">暮阁烛影</button>
+            <button type="button" class="sm-theme-btn" id="sm-btn-baimiao">营造白描</button>
+            <span class="sm-theme-slider" aria-hidden="true"></span>
+          </div>
+
+          <button type="button" class="sm-ghost-btn" id="sm-quick-audio" aria-pressed="false">
+            檐铃声景
+          </button>
+          <button type="button" class="sm-primary-btn" id="sm-open-export">
+            营造蓝图导出
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- 首屏：三维立体斗拱榫卯拆解剧场 -->
+      <section class="sm-hero" id="sec-dougong">
+        <canvas id="dougong-canvas" class="sm-hero-canvas"></canvas>
+
+        <div class="sm-hero-plaque">
+          <span class="sm-eyebrow">卷贰 · 宋式五铺作斗拱</span>
+          <h1 class="sm-hero-title">天工榫卯</h1>
+          <p class="sm-hero-desc">
+            不施一钉一铆，以斗承拱、以昂挑檐。按住画面可 360° 旋转细观大木结构，拖动下方「逐层拆解」滑块观摩十一重木构件的上下咬合轴线。
+          </p>
+          <div class="sm-part-info" id="sm-part-info">
+            <strong id="sm-part-name">五铺作双抄单下昂斗拱（总览）</strong>
+            <p id="sm-part-desc">
+              点选下方任意构件铭牌，可高亮定位其空间方位并查阅《营造法式》规制释义。
+            </p>
+          </div>
+          <div class="sm-part-chips" id="sm-part-chips"></div>
+        </div>
+
+        <aside class="sm-hero-hud">
+          <div class="sm-hud-row">
+            <span>拆解度</span>
+            <strong id="sm-hud-explode">22%</strong>
+          </div>
+          <div class="sm-hud-row">
+            <span>境域制式</span>
+            <strong id="sm-hud-realm">暮阁烛影</strong>
+          </div>
+          <div class="sm-hud-tip">拖拽旋转视角 · 滚轮缩放远近</div>
+        </aside>
+
+        <div class="sm-hero-dock">
+          <div class="sm-dock-slider">
+            <div class="sm-dock-label-row">
+              <label for="sm-explode-slider">逐层爆炸拆解</label>
+              <div class="sm-mini-pills">
+                <button type="button" class="sm-mini-btn" data-explode="0">严丝合缝</button>
+                <button type="button" class="sm-mini-btn is-active" data-explode="0.22">微隙观榫</button>
+                <button type="button" class="sm-mini-btn" data-explode="1">全层悬浮</button>
+              </div>
+            </div>
+            <input type="range" id="sm-explode-slider" min="0" max="100" value="22" />
+          </div>
+
+          <div class="sm-dock-actions">
+            <button type="button" class="sm-ghost-btn" id="sm-btn-autorotate" aria-pressed="true">
+              自动缓旋
+            </button>
+            <button type="button" class="sm-ghost-btn" id="sm-btn-resetview">
+              复位正观
+            </button>
+            <button type="button" class="sm-primary-btn" id="sm-btn-hero-export">
+              制此蓝图
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第二展厅：经典榫卯交互试装台 -->
+      <section class="sm-section" id="sec-joinery">
+        <div class="sm-container">
+          <header class="sm-sec-header">
+            <div>
+              <span class="sm-eyebrow">工坊壹 · 凹凸相契</span>
+              <h2 class="sm-sec-title">经典榫卯交互试装台</h2>
+            </div>
+            <p class="sm-sec-lead">
+              择一经典传世榫卯，于木作台面直接拖动榫头靠近卯眼，体味东方木构「一凸一凹、严丝合缝、受拉愈紧」的千年造物巧思。
+            </p>
+          </header>
+
+          <div class="sm-joinery-layout">
+            <div class="sm-joinery-sidebar">
+              <div class="sm-joinery-tabs" id="sm-joinery-tabs"></div>
+              <div class="sm-joinery-card">
+                <h3 id="sm-joinery-name">燕尾榫</h3>
+                <span class="sm-badge" id="sm-joinery-tag">抗拉锁定 · 盒匣与梁枋</span>
+                <p id="sm-joinery-desc">
+                  榫头呈梯形外阔如燕尾，入卯后沿轴向受拉绝不脱出，乃中国古家具与大木转角最经典的抗拉结构。
+                </p>
+                <div class="sm-fit-meter">
+                  <span>契合度</span>
+                  <strong id="sm-joinery-status">待试装（请拖动右侧阳榫）</strong>
+                </div>
+                <div class="sm-btn-row">
+                  <button type="button" class="sm-primary-btn" id="sm-btn-auto-fit">演示自动咬合</button>
+                  <button type="button" class="sm-ghost-btn" id="sm-btn-reset-fit">拆开重试</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="sm-canvas-card">
+              <canvas id="joinery-canvas" width="840" height="470"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第三展厅：飞檐举折与力学承重模拟实验 -->
+      <section class="sm-section sm-section--alt" id="sec-roof">
+        <div class="sm-container">
+          <header class="sm-sec-header">
+            <div>
+              <span class="sm-eyebrow">工坊贰 · 如鸟斯革，如翚斯飞</span>
+              <h2 class="sm-sec-title">飞檐举折与木构承重力学实验</h2>
+            </div>
+            <p class="sm-sec-lead">
+              宋《营造法式》以「举折」定屋面反宇曲线，既利高处迅疾排雨，又使深远出檐轻盈飞举；斗拱则如精密杠杆，将屋檐巨力层层卸入立柱之中。
+            </p>
+          </header>
+
+          <div class="sm-roof-layout">
+            <div class="sm-canvas-card">
+              <canvas id="roof-canvas" width="880" height="460"></canvas>
+            </div>
+
+            <div class="sm-roof-controls">
+              <div class="sm-control-item">
+                <div class="sm-control-top">
+                  <label for="sm-roof-pitch">举高比（屋面陡缓）</label>
+                  <strong id="sm-roof-pitch-val">0.33（宋式典制）</strong>
+                </div>
+                <input type="range" id="sm-roof-pitch" min="22" max="48" value="33" />
+              </div>
+
+              <div class="sm-control-item">
+                <div class="sm-control-top">
+                  <label for="sm-roof-eave">出檐深远（挑出尺度）</label>
+                  <strong id="sm-roof-eave-val">2.4 米</strong>
+                </div>
+                <input type="range" id="sm-roof-eave" min="12" max="36" value="24" />
+              </div>
+
+              <div class="sm-control-item">
+                <div class="sm-control-top">
+                  <label for="sm-roof-load">屋顶瓦雪荷载</label>
+                  <strong id="sm-roof-load-val">48 千牛（常规筒瓦）</strong>
+                </div>
+                <input type="range" id="sm-roof-load" min="20" max="100" value="48" />
+              </div>
+
+              <div class="sm-metrics-grid">
+                <div class="sm-metric-box">
+                  <span>出檐抗弯力矩</span>
+                  <strong id="sm-metric-moment">115.2 kN·m</strong>
+                </div>
+                <div class="sm-metric-box">
+                  <span>斗拱减震卸力率</span>
+                  <strong id="sm-metric-damp">68.4%</strong>
+                </div>
+                <div class="sm-metric-box">
+                  <span>屋面迅疾排雨势</span>
+                  <strong id="sm-metric-drain">优良</strong>
+                </div>
+                <div class="sm-metric-box">
+                  <span>大木结构安全态</span>
+                  <strong id="sm-metric-safe">稳如磐石</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第四展厅：纯算法木作与檐角风铃声景 -->
+      <section class="sm-section" id="sec-sound">
+        <div class="sm-container">
+          <header class="sm-sec-header">
+            <div>
+              <span class="sm-eyebrow">工坊叁 · 殿阁清籁</span>
+              <h2 class="sm-sec-title">纯算法木作与檐角风铃声景</h2>
+            </div>
+            <p class="sm-sec-lead">
+              纯数学声学合成古建营造现场与夜阁静境：非谐波金属频谱铜风铃、节奏凿榫木响、松风穿廊与深沉殿堂木磬。
+            </p>
+          </header>
+
+          <div class="sm-sound-panel">
+            <div class="sm-sound-top">
+              <button type="button" class="sm-primary-btn" id="sm-audio-toggle">启声听阁</button>
+              <span class="sm-sound-status" id="sm-audio-status">声景待启 · 点击聆听檐铃与凿木清音</span>
+            </div>
+
+            <div class="sm-sound-grid">
+              <label class="sm-sound-card">
+                <div class="sm-control-top">
+                  <span>檐角铜风铃</span>
+                  <strong id="sm-val-chime">58%</strong>
+                </div>
+                <input type="range" id="sm-sl-chime" min="0" max="100" value="58" />
+                <small>非谐波铜钟泛音随机拂动</small>
+              </label>
+
+              <label class="sm-sound-card">
+                <div class="sm-control-top">
+                  <span>匠作凿木声</span>
+                  <strong id="sm-val-wood">36%</strong>
+                </div>
+                <input type="range" id="sm-sl-wood" min="0" max="100" value="36" />
+                <small>硬木共鸣脉冲模拟凿榫入卯</small>
+              </label>
+
+              <label class="sm-sound-card">
+                <div class="sm-control-top">
+                  <span>穿廊松风</span>
+                  <strong id="sm-val-breeze">42%</strong>
+                </div>
+                <input type="range" id="sm-sl-breeze" min="0" max="100" value="42" />
+                <small>粉红噪声动态带通滤波</small>
+              </label>
+
+              <label class="sm-sound-card">
+                <div class="sm-control-top">
+                  <span>殿堂幽磬</span>
+                  <strong id="sm-val-bell">28%</strong>
+                </div>
+                <input type="range" id="sm-sl-bell" min="0" max="100" value="28" />
+                <small>低频长余韵古刹木磬和鸣</small>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="sm-footer">
+      <div class="sm-container sm-footer-inner">
+        <span>天工榫卯 · 东方古建营造交互馆（万象格物 · 卷贰）</span>
+        <div class="sm-btn-row">
+          <button type="button" class="sm-primary-btn" id="sm-footer-export">导出高清营造蓝图</button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- 高清古建营造蓝图导出弹窗 -->
+    <div class="sm-modal-backdrop" id="sm-export-modal" hidden role="dialog" aria-modal="true">
+      <div class="sm-modal-shell">
+        <header class="sm-modal-head">
+          <div>
+            <span class="sm-eyebrow">将作监营造图档</span>
+            <h2>高清古建营造蓝图定制与导出（2480 × 1754）</h2>
+          </div>
+          <button type="button" class="sm-close-btn" id="sm-close-export" aria-label="关闭">✕</button>
+        </header>
+        <div class="sm-modal-body">
+          <div class="sm-preview-box">
+            <canvas id="sm-export-preview" width="1240" height="877"></canvas>
+          </div>
+          <form class="sm-export-form" id="sm-export-form">
+            <label>
+              <span>图卷制式底版</span>
+              <div class="sm-mini-pills" id="sm-bp-style-group">
+                <button type="button" class="sm-mini-btn is-active" data-bp-style="song">宋版宣纸白描</button>
+                <button type="button" class="sm-mini-btn" data-bp-style="cyan">工部青花蓝图</button>
+                <button type="button" class="sm-mini-btn" data-bp-style="gold">暮阁黑金图谱</button>
+              </div>
+            </label>
+            <label>
+              <span>图卷标题</span>
+              <input type="text" id="sm-bp-title" maxlength="16" value="五铺作双抄单下昂斗拱营造图" />
+            </label>
+            <label>
+              <span>营造规制批注</span>
+              <textarea id="sm-bp-note" rows="3" maxlength="70">凡构屋之制，皆以材为祖。斗拱承檐，举折如翼，不施寸铁而历千年风霜。</textarea>
+            </label>
+            <div class="sm-form-2">
+              <label>
+                <span>匠师落款</span>
+                <input type="text" id="sm-bp-author" maxlength="10" value="天工匠作监制" />
+              </label>
+              <label>
+                <span>印文（2-4字）</span>
+                <input type="text" id="sm-bp-seal" maxlength="4" value="天工营造" />
+              </label>
+            </div>
+            <div class="sm-btn-row sm-modal-actions">
+              <button type="button" class="sm-ghost-btn" id="sm-cancel-export">返回展厅</button>
+              <button type="submit" class="sm-primary-btn">下载高清蓝图（PNG）</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>

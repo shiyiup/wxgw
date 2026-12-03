@@ -1,0 +1,318 @@
+<!-- 顶部高定展馆导航 -->
+    <header class="qz-header">
+      <div class="qz-header-inner">
+        <div class="qz-brand-group">
+          <a href="#sec-caliber" class="qz-brand">
+            <span class="pavilion-logo pavilion-logo--qinzong" aria-hidden="true">
+              <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="22" cy="22" r="20" fill="#0b0d13" stroke="#d8b06a" stroke-width="1.5"/>
+                <circle cx="22" cy="22" r="16.8" stroke="#d8b06a" stroke-opacity="0.35" stroke-width="0.9"/>
+                <path d="M22 4.8 L22 7.6 M22 36.4 L22 39.2 M4.8 22 L7.6 22 M36.4 22 L39.2 22" stroke="#e8c888" stroke-width="1.35" stroke-linecap="round"/>
+                <circle cx="22" cy="22" r="13.2" stroke="#d8b06a" stroke-opacity="0.68" stroke-width="1.9" stroke-dasharray="1.9 2.7"/>
+                <circle cx="22" cy="22" r="11.4" stroke="#e4c27f" stroke-width="1.35"/>
+                <path d="M22 10.8 L22 17.2 M12.3 27.6 L17.8 24.4 M31.7 27.6 L26.2 24.4" stroke="#d8b06a" stroke-width="1.55" stroke-linecap="round"/>
+                <circle cx="22" cy="22" r="5" fill="#171a24" stroke="#eccd8e" stroke-width="1.35"/>
+                <circle cx="22" cy="22" r="2.6" fill="#d92b3a"/>
+                <circle cx="21.1" cy="21.1" r="0.85" fill="#ffc2c7"/>
+              </svg>
+            </span>
+            <span>
+              <strong class="qz-brand-title">微芒擒纵</strong>
+              <small class="qz-brand-sub">精密机械与时间造物馆</small>
+            </span>
+          </a>
+        </div>
+
+        <nav class="qz-nav" aria-label="精密机芯展厅导览">
+          <a href="#sec-caliber" class="qz-nav-link is-active">一 · 陀飞轮机芯</a>
+          <a href="#sec-gearlab" class="qz-nav-link">二 · 齿轮传动室</a>
+          <a href="#sec-moon" class="qz-nav-link">三 · 月相万年历</a>
+          <a href="#sec-beat" class="qz-nav-link">四 · 振频声学室</a>
+        </nav>
+
+        <div class="qz-header-actions">
+          <div class="qz-theme-switch" role="group" aria-label="黑曜镂空与制表蓝图切换">
+            <button type="button" class="qz-theme-btn is-active" id="qz-btn-obsidian">黑曜镂空</button>
+            <button type="button" class="qz-theme-btn" id="qz-btn-blueprint">制表蓝图</button>
+            <span class="qz-theme-slider" aria-hidden="true"></span>
+          </div>
+
+          <button type="button" class="qz-ghost-btn" id="qz-quick-audio" aria-pressed="false">
+            擒纵嘀嗒
+          </button>
+          <button type="button" class="qz-primary-btn" id="qz-open-export">
+            机芯铭牌导出
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- 首屏：全屏实时物理啮合机械机芯与陀飞轮 -->
+      <section class="qz-hero" id="sec-caliber">
+        <canvas id="caliber-canvas" class="qz-hero-canvas"></canvas>
+
+        <!-- 左上高定机芯铭文牌 -->
+        <div class="qz-hero-plaque">
+          <span class="qz-eyebrow">卷肆 · CAL. WM-01 飞行陀飞轮镂空机芯</span>
+          <h1 class="qz-hero-title">微芒擒纵</h1>
+          <p class="qz-hero-desc">
+            发条储能、轮系严格按齿数比反向啮合、瑞士杠杆擒纵叉与摆轮毫秒咬合。支持手动上链、拨动表冠调时，或切入「0.1× 慢放」细观时间诞生之微芒瞬间。
+          </p>
+
+          <div class="qz-telemetry-grid">
+            <div class="qz-tel-box">
+              <span>动力储存</span>
+              <strong id="qz-hud-power">64.0 小时</strong>
+            </div>
+            <div class="qz-tel-box">
+              <span>摆轮振频</span>
+              <strong id="qz-hud-freq">28,800 vph</strong>
+            </div>
+            <div class="qz-tel-box">
+              <span>时间倍率</span>
+              <strong id="qz-hud-speed">1.0× 实时</strong>
+            </div>
+            <div class="qz-tel-box">
+              <span>机芯走时</span>
+              <strong id="qz-hud-clock">10:10:36</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- 底部高定机械交互操控坞 -->
+        <div class="qz-hero-dock">
+          <div class="qz-dock-group">
+            <span class="qz-dock-label">观摩时间倍率</span>
+            <div class="qz-seg-bar" id="qz-speed-group" role="group">
+              <button type="button" class="qz-seg-btn is-active" data-speed="1">1.0× 实时</button>
+              <button type="button" class="qz-seg-btn" data-speed="0.25">0.25× 赏析</button>
+              <button type="button" class="qz-seg-btn" data-speed="0.1">0.1× 擒纵慢放</button>
+            </div>
+          </div>
+
+          <div class="qz-dock-group qz-dock-group--crown">
+            <div class="qz-dock-label-row">
+              <label for="qz-crown-slider" class="qz-dock-label">拨动表冠调时</label>
+              <span id="qz-crown-offset">标准时间</span>
+            </div>
+            <input type="range" id="qz-crown-slider" min="-360" max="360" value="0" />
+          </div>
+
+          <div class="qz-dock-actions">
+            <button type="button" class="qz-primary-btn" id="qz-btn-wind">
+              手动上链 (+12h)
+            </button>
+            <button type="button" class="qz-ghost-btn" id="qz-btn-hero-export">
+              铸造编号铭牌
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第二展厅：齿轮传动比实验室 -->
+      <section class="qz-section" id="sec-gearlab">
+        <div class="qz-container">
+          <header class="qz-sec-header">
+            <div>
+              <span class="qz-eyebrow">工坊壹 · 渐开线齿廓动力学</span>
+              <h2 class="qz-sec-title">齿轮传动比实验室</h2>
+            </div>
+            <p class="qz-sec-lead">
+              自由配置主动轮与从动轮齿数，实时演算精确啮合节圆中心距、转速衰减与扭矩放大倍率，体悟机械时计如何以数枚铜轮化发条蛮力为分秒精准。
+            </p>
+          </header>
+
+          <div class="qz-lab-layout">
+            <div class="qz-canvas-frame">
+              <canvas id="gearlab-canvas" width="840" height="440"></canvas>
+            </div>
+
+            <div class="qz-panel-card">
+              <label class="qz-slider-field">
+                <div class="qz-field-top">
+                  <span>主动轮齿数（Z₁）</span>
+                  <strong id="qz-val-z1">24 齿</strong>
+                </div>
+                <input type="range" id="qz-sl-z1" min="10" max="42" value="24" />
+              </label>
+
+              <label class="qz-slider-field">
+                <div class="qz-field-top">
+                  <span>从动轮齿数（Z₂）</span>
+                  <strong id="qz-val-z2">14 齿</strong>
+                </div>
+                <input type="range" id="qz-sl-z2" min="10" max="42" value="14" />
+              </label>
+
+              <label class="qz-slider-field">
+                <div class="qz-field-top">
+                  <span>输入角速度</span>
+                  <strong id="qz-val-rpm">18 rpm</strong>
+                </div>
+                <input type="range" id="qz-sl-rpm" min="4" max="48" value="18" />
+              </label>
+
+              <div class="qz-metrics-2">
+                <div class="qz-metric-tile">
+                  <span>精确传动比 (i = Z₂ / Z₁)</span>
+                  <strong id="qz-met-ratio">0.583 : 1</strong>
+                </div>
+                <div class="qz-metric-tile">
+                  <span>从动轮输出转速</span>
+                  <strong id="qz-met-outrpm">30.9 rpm</strong>
+                </div>
+                <div class="qz-metric-tile">
+                  <span>输出扭矩倍率</span>
+                  <strong id="qz-met-torque">0.58×</strong>
+                </div>
+                <div class="qz-metric-tile">
+                  <span>转向与传动特性</span>
+                  <strong id="qz-met-mode">反向增速</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第三展厅：月相万年历联动天文盘 -->
+      <section class="qz-section qz-section--alt" id="sec-moon">
+        <div class="qz-container">
+          <header class="qz-sec-header">
+            <div>
+              <span class="qz-eyebrow">工坊贰 · 复杂天文时计</span>
+              <h2 class="qz-sec-title">月相万年历联动天文盘</h2>
+            </div>
+            <p class="qz-sec-lead">
+              融合 29.53 日精密朔望月相转盘与公历闰年万年历机械视窗。推动日期推杆或开启星移流转，赏鉴金月出云与月龄盈亏。
+            </p>
+          </header>
+
+          <div class="qz-moon-layout">
+            <div class="qz-canvas-frame">
+              <canvas id="moon-canvas" width="640" height="520"></canvas>
+            </div>
+
+            <div class="qz-panel-card">
+              <div class="qz-moon-readout">
+                <span class="qz-eyebrow">当前天文历象</span>
+                <h3 id="qz-moon-date">2026年 11月 30日 · 星期一</h3>
+                <p id="qz-moon-phase-desc">亏凸月 · 月龄 20.6 日 · 亮面 67%</p>
+              </div>
+
+              <label class="qz-slider-field">
+                <div class="qz-field-top">
+                  <span>万年历日期推演（天）</span>
+                  <strong id="qz-moon-offset-label">今日</strong>
+                </div>
+                <input type="range" id="qz-moon-slider" min="-180" max="180" value="0" />
+              </label>
+
+              <div class="qz-btn-row">
+                <button type="button" class="qz-primary-btn" id="qz-moon-auto" aria-pressed="false">
+                  开启星月流转
+                </button>
+                <button type="button" class="qz-ghost-btn" id="qz-moon-today">
+                  归位今日历象
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第四展厅：纯算法四档振频机械声景 -->
+      <section class="qz-section" id="sec-beat">
+        <div class="qz-container">
+          <header class="qz-sec-header">
+            <div>
+              <span class="qz-eyebrow">工坊叁 · 瑞士杠杆擒纵声学</span>
+              <h2 class="qz-sec-title">纯算法多振频机械嘀嗒声景</h2>
+            </div>
+            <p class="qz-sec-lead">
+              纯数学合成擒纵机构三阶段微冲声（解锁、传冲、落瓦），支持四大经典制表振频实时切换，且与首屏 0.1× 慢放同步变速！
+            </p>
+          </header>
+
+          <div class="qz-audio-panel">
+            <div class="qz-audio-top-row">
+              <button type="button" class="qz-primary-btn" id="qz-audio-toggle">启听擒纵律动</button>
+              <span id="qz-audio-status">机芯拾音器待机 · 开启后细听精准摆频嘀嗒</span>
+            </div>
+
+            <div class="qz-freq-grid" id="qz-freq-grid">
+              <button type="button" class="qz-freq-card" data-vph="18000">
+                <strong>18,000 vph</strong>
+                <span>2.5 Hz · 古董怀表从容慢摆</span>
+              </button>
+              <button type="button" class="qz-freq-card" data-vph="21600">
+                <strong>21,600 vph</strong>
+                <span>3.0 Hz · 陀飞轮经典沉稳振频</span>
+              </button>
+              <button type="button" class="qz-freq-card is-active" data-vph="28800">
+                <strong>28,800 vph</strong>
+                <span>4.0 Hz · 现代天文台高精标准</span>
+              </button>
+              <button type="button" class="qz-freq-card" data-vph="36000">
+                <strong>36,000 vph</strong>
+                <span>5.0 Hz · 高频计时十分之一秒</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="qz-footer">
+      <div class="qz-container qz-footer-inner">
+        <span>微芒擒纵 · 精密机械与时间造物馆（CAL. WM-01 典藏展厅）</span>
+        <div class="qz-btn-row">
+          <button type="button" class="qz-primary-btn" id="qz-footer-export">导出独立编号机芯铭牌</button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- 高清独立编号机芯铭牌导出弹窗 -->
+    <div class="qz-modal-backdrop" id="qz-export-modal" hidden role="dialog" aria-modal="true">
+      <div class="qz-modal-shell">
+        <header class="qz-modal-head">
+          <div>
+            <span class="qz-eyebrow">日内瓦高定机芯档案馆</span>
+            <h2>独立编号高清机芯铭牌定制与导出（2400 × 1500）</h2>
+          </div>
+          <button type="button" class="qz-close-btn" id="qz-close-export" aria-label="关闭">✕</button>
+        </header>
+
+        <div class="qz-modal-body">
+          <div class="qz-preview-box">
+            <canvas id="qz-export-preview" width="1200" height="750"></canvas>
+          </div>
+          <form class="qz-export-form" id="qz-export-form">
+            <label>
+              <span>铭牌材质底版</span>
+              <div class="qz-seg-bar" id="qz-plaque-style-group">
+                <button type="button" class="qz-seg-btn is-active" data-plaque-style="obsidian">黑曜玫瑰金</button>
+                <button type="button" class="qz-seg-btn" data-plaque-style="blueprint">日内瓦蓝图</button>
+              </div>
+            </label>
+            <label>
+              <span>独立限量编号</span>
+              <input type="text" id="qz-in-serial" maxlength="16" value="No. 018 / 100" />
+            </label>
+            <label>
+              <span>藏家署名</span>
+              <input type="text" id="qz-in-owner" maxlength="14" value="微芒藏家珍藏" />
+            </label>
+            <label>
+              <span>机芯镌刻铭文</span>
+              <textarea id="qz-in-motto" rows="3" maxlength="70">以毫厘齿合度星移，借一缕游丝守光阴。CAL. WM-01 飞行陀飞轮天文台认证。</textarea>
+            </label>
+            <div class="qz-btn-row qz-modal-actions">
+              <button type="button" class="qz-ghost-btn" id="qz-cancel-export">返回展厅</button>
+              <button type="submit" class="qz-primary-btn">下载高清铭牌（PNG）</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>

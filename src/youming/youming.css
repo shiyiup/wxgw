@@ -1,0 +1,880 @@
+/* ==========================================================================
+   《幽溟万米 · 深海极渊与发光生物馆》双境域同步淡化样式
+   实景潜航（dive） ↔ 声呐测绘（sonar） + 滚动驱动 0~11000m 水深渐变
+   ========================================================================== */
+
+:root {
+  --ym-trans: 850ms cubic-bezier(0.4, 0, 0.2, 1);
+  --font-display: 'Ma Shan Zheng', 'Kaiti SC', serif;
+  --font-serif: 'Noto Serif SC', 'Songti SC', serif;
+
+  --surface: rgba(7, 24, 40, 0.72);
+  --surface-solid: #061524;
+  --inset: rgba(3, 12, 22, 0.65);
+  --text: #e6f4fa;
+  --text-sub: #9ac5da;
+  --text-muted: #5d8da8;
+  --accent: #38d6e0;
+  --accent-strong: #179bb5;
+  --border: rgba(72, 214, 232, 0.22);
+  --border-strong: rgba(72, 214, 232, 0.45);
+}
+
+html[data-theme='sonar'] {
+  --surface: rgba(4, 24, 20, 0.82);
+  --surface-solid: #041914;
+  --inset: rgba(2, 14, 11, 0.78);
+  --text: #c9ffe4;
+  --text-sub: #74d9a8;
+  --text-muted: #3d986e;
+  --accent: #3ef29e;
+  --accent-strong: #17b66e;
+  --border: rgba(62, 242, 158, 0.26);
+  --border-strong: rgba(62, 242, 158, 0.54);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* 双境域全页同步交叉淡化 */
+html.theme-syncing,
+html.theme-syncing *,
+html.theme-syncing *::before,
+html.theme-syncing *::after {
+  transition:
+    background-color 850ms cubic-bezier(0.4, 0, 0.2, 1),
+    color 850ms cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 850ms cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 850ms cubic-bezier(0.4, 0, 0.2, 1),
+    filter 850ms cubic-bezier(0.4, 0, 0.2, 1),
+    transform 850ms cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-serif);
+  color: var(--text);
+  background: #020810;
+  line-height: 1.72;
+  overflow-x: clip;
+  transition: color var(--ym-trans);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+/* 随滚动实时由浅海蓝沉入万米极黑的动态水色背景 */
+.ym-depth-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, #0b476e 0%, #052238 45%, #020810 100%);
+  transition: filter var(--ym-trans);
+}
+
+html[data-theme='sonar'] .ym-depth-backdrop {
+  filter: hue-rotate(-32deg) saturate(1.15) brightness(0.68);
+}
+
+main,
+.ym-footer {
+  position: relative;
+  z-index: 2;
+}
+
+/* 顶栏 */
+.ym-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 70px;
+  z-index: 60;
+  background: var(--surface);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  transition: background-color var(--ym-trans), border-color var(--ym-trans);
+}
+
+.ym-header-inner {
+  max-width: 1420px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.ym-brand-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ym-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ym-badge-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  color: #031522;
+  background: var(--accent);
+  box-shadow: 0 0 18px rgba(56, 214, 224, 0.45);
+}
+
+.ym-brand-title {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.44rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  line-height: 1.1;
+}
+
+.ym-brand-sub {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+}
+
+.ym-nav {
+  display: flex;
+  gap: 6px;
+}
+
+.ym-nav-link {
+  padding: 7px 12px;
+  font-size: 0.85rem;
+  color: var(--text-sub);
+  border-radius: 4px;
+}
+
+.ym-nav-link:hover,
+.ym-nav-link.is-active {
+  color: var(--text);
+  background: var(--inset);
+}
+
+.ym-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* 实景潜航 / 声呐测绘 切换器 */
+.ym-theme-switch {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  background: var(--inset);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.ym-theme-btn {
+  position: relative;
+  z-index: 2;
+  border: 0;
+  background: transparent;
+  padding: 5px 13px;
+  font-size: 0.8rem;
+  color: var(--text-sub);
+  cursor: pointer;
+}
+
+.ym-theme-btn.is-active {
+  color: #031820;
+  font-weight: 600;
+}
+
+.ym-theme-slider {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  border-radius: 999px;
+  background: var(--accent);
+  transition: transform 420ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+html[data-theme='sonar'] .ym-theme-slider {
+  transform: translateX(100%);
+}
+
+.ym-primary-btn,
+.ym-ghost-btn {
+  padding: 8px 16px;
+  font-size: 0.84rem;
+  letter-spacing: 0.1em;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 220ms ease;
+}
+
+.ym-primary-btn {
+  color: #031620;
+  font-weight: 600;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  box-shadow: 0 0 20px rgba(56, 214, 224, 0.28);
+}
+
+.ym-primary-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.ym-ghost-btn {
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+}
+
+.ym-ghost-btn:hover,
+.ym-ghost-btn[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* 悬浮实时深度与压强仪 */
+.ym-depth-gauge {
+  position: fixed;
+  right: 24px;
+  top: 94px;
+  z-index: 45;
+  width: 196px;
+  padding: 14px 16px;
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.35);
+  transition: background-color var(--ym-trans), border-color var(--ym-trans);
+}
+
+.ym-gauge-zone {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+
+.ym-gauge-depth {
+  margin: 4px 0 8px;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.ym-gauge-depth strong {
+  font-size: 1.85rem;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.ym-gauge-bar-track {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--inset);
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.ym-gauge-bar-fill {
+  width: 2%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), #7c5cff);
+  transition: width 120ms linear;
+}
+
+.ym-gauge-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  font-size: 0.74rem;
+}
+
+.ym-gauge-metrics span {
+  display: block;
+  color: var(--text-muted);
+}
+
+.ym-gauge-scale {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.66rem;
+  color: var(--text-muted);
+}
+
+/* 首屏 */
+.ym-hero {
+  position: relative;
+  height: 100vh;
+  min-height: 680px;
+  overflow: hidden;
+}
+
+.ym-hero-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+
+.ym-hero-content {
+  position: absolute;
+  left: 44px;
+  bottom: clamp(142px, 17vh, 184px);
+  max-width: 560px;
+  padding: 26px 28px;
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: background-color var(--ym-trans), border-color var(--ym-trans);
+}
+
+.ym-eyebrow {
+  display: inline-block;
+  font-size: 0.76rem;
+  letter-spacing: 0.24em;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.ym-hero-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+}
+
+.ym-hero-lead {
+  margin: 12px 0 20px;
+  font-size: 0.92rem;
+  color: var(--text-sub);
+}
+
+.ym-hero-actions,
+.ym-btn-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* 展厅段落 */
+.ym-section {
+  padding: 112px 0;
+  border-top: 1px solid var(--border);
+}
+
+.ym-container {
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.ym-sec-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.ym-sec-title {
+  margin: 0;
+  font-size: 1.95rem;
+  letter-spacing: 0.12em;
+}
+
+.ym-sec-lead {
+  margin: 0;
+  max-width: 580px;
+  font-size: 0.94rem;
+  color: var(--text-sub);
+}
+
+/* 分层生物图鉴：吸顶滚轮驱动深潜轨道 */
+.ym-creatures-track {
+  padding: 0;
+  height: 460vh;
+  position: relative;
+}
+
+.ym-creatures-sticky {
+  position: sticky;
+  top: 70px;
+  height: calc(100vh - 70px);
+  display: flex;
+  align-items: center;
+  padding: 20px 0;
+}
+
+.ym-creatures-inner {
+  width: 100%;
+  padding-right: 224px; /* 为右侧悬浮压强深度计留出呼吸空间，绝不遮挡 */
+}
+
+.ym-sec-header--compact {
+  margin-bottom: 22px;
+  align-items: center;
+}
+
+.ym-dive-step-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 14px;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+}
+
+.ym-step-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+
+.ym-catalog-grid {
+  display: grid;
+  grid-template-columns: 310px minmax(0, 1fr);
+  gap: 22px;
+  align-items: stretch;
+}
+
+.ym-zone-rail-wrap {
+  display: flex;
+  gap: 12px;
+  align-items: stretch;
+}
+
+.ym-zone-rail {
+  width: 4px;
+  border-radius: 999px;
+  background: var(--inset);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.ym-zone-rail-fill {
+  width: 100%;
+  height: 10%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--accent), #7c5cff);
+  box-shadow: 0 0 12px var(--accent);
+  transition: height 180ms ease-out;
+}
+
+.ym-zone-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ym-zone-btn {
+  text-align: left;
+  padding: 12px 15px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition:
+    border-color 260ms ease,
+    background-color 260ms ease,
+    transform 260ms ease,
+    box-shadow 260ms ease;
+}
+
+.ym-zone-btn:hover,
+.ym-zone-btn.is-active {
+  border-color: var(--accent);
+  background: rgba(16, 48, 70, 0.88);
+  transform: translateX(6px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.34);
+}
+
+html[data-theme='sonar'] .ym-zone-btn.is-active {
+  background: rgba(8, 52, 40, 0.9);
+}
+
+.ym-zone-btn small {
+  font-size: 0.72rem;
+  color: var(--accent);
+}
+
+.ym-zone-btn strong {
+  font-size: 0.96rem;
+  letter-spacing: 0.08em;
+}
+
+.ym-specimen-stage {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+}
+
+.ym-specimen-stage canvas {
+  display: block;
+  width: 100%;
+  max-height: 40vh;
+  object-fit: cover;
+  border-bottom: 1px solid var(--border);
+}
+
+.ym-specimen-detail {
+  padding: 16px 22px 18px;
+}
+
+.ym-specimen-detail p {
+  margin: 8px 0 0;
+  font-size: 0.88rem;
+  color: var(--text-sub);
+}
+
+.ym-specimen-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ym-zone-tag {
+  font-size: 0.74rem;
+  color: var(--accent);
+  letter-spacing: 0.14em;
+}
+
+.ym-specimen-head h3 {
+  margin: 2px 0 0;
+  font-size: 1.45rem;
+}
+
+.ym-cr-latin {
+  font-size: 0.82rem;
+  color: var(--text-sub);
+}
+
+.ym-cr-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.ym-cr-stats > div {
+  padding: 10px 12px;
+  background: var(--inset);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.ym-cr-stats span {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.ym-cr-stats strong {
+  font-size: 0.9rem;
+  color: var(--accent);
+}
+
+/* 声呐测绘仪 */
+.ym-sonar-shell,
+.ym-audio-panel {
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  backdrop-filter: blur(12px);
+}
+
+.ym-sonar-toolbar,
+.ym-audio-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.ym-sonar-readout {
+  font-size: 0.84rem;
+  color: var(--accent);
+}
+
+.ym-sonar-canvas-wrap canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  cursor: crosshair;
+}
+
+.ym-audio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.ym-audio-card {
+  padding: 16px;
+  background: var(--inset);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ym-audio-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.88rem;
+}
+
+.ym-audio-card small {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+input[type='range'] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.ym-footer {
+  padding: 36px 0;
+  border-top: 1px solid var(--border);
+  background: rgba(2, 8, 16, 0.85);
+}
+
+.ym-footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 0.86rem;
+  color: var(--text-sub);
+}
+
+/* 科考日志弹窗 */
+.ym-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  padding: 24px;
+  background: rgba(2, 8, 16, 0.82);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ym-modal-backdrop[hidden] {
+  display: none;
+}
+
+.ym-modal-shell {
+  width: min(1160px, 100%);
+  max-height: calc(100vh - 48px);
+  background: var(--surface-solid);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.ym-modal-head {
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ym-modal-head h2 {
+  margin: 2px 0 0;
+  font-size: 1.2rem;
+}
+
+.ym-close-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  cursor: pointer;
+}
+
+.ym-modal-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) 340px;
+  overflow: auto;
+}
+
+.ym-preview-box {
+  padding: 20px;
+  background: var(--inset);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ym-preview-box canvas {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+.ym-export-form {
+  padding: 20px;
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ym-export-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--text-sub);
+}
+
+.ym-export-form input,
+.ym-export-form textarea {
+  padding: 8px 10px;
+  background: var(--inset);
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  color: var(--text);
+}
+
+.ym-modal-actions {
+  margin-top: auto;
+  justify-content: flex-end;
+}
+
+.toast-container {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 150;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.toast-item {
+  padding: 10px 18px;
+  font-size: 0.84rem;
+  color: #e6f9ff;
+  background: rgba(6, 26, 40, 0.94);
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+}
+
+@media (max-width: 1020px) {
+  .ym-nav,
+  .ym-depth-gauge {
+    display: none;
+  }
+
+  .ym-creatures-track {
+    height: auto;
+    padding: 84px 0;
+  }
+
+  .ym-creatures-sticky {
+    position: static;
+    height: auto;
+    padding: 0;
+  }
+
+  .ym-creatures-inner {
+    padding-right: 28px;
+  }
+
+  .ym-zone-rail {
+    display: none;
+  }
+
+  .ym-catalog-grid,
+  .ym-audio-grid,
+  .ym-modal-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .ym-hero-content {
+    left: 16px;
+    right: 16px;
+    bottom: 128px;
+    padding: 20px 20px;
+  }
+}

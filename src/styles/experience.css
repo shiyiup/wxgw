@@ -1,0 +1,579 @@
+/* ==========================================================================
+   《万象格物》全站高定体验增强层：
+   1. 主题定制策展微光标光环（保留原生指针确保精密作画与 3D 拖拽精度）
+   2. 步移景异卷轴入场动效（Scroll Reveal）
+   3. 游馆印册（集印护照）悬浮徽章、典藏印册弹窗与四象合璧流光彩蛋
+   ========================================================================== */
+
+/* -------------------- 1. 策展主题微光标光环 -------------------- */
+.art-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  margin-left: -17px;
+  margin-top: -17px;
+  border-radius: 50%;
+  border: 1px solid var(--cursor-accent, rgba(207, 169, 104, 0.58));
+  pointer-events: none;
+  z-index: 9990;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition:
+    width 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    margin 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
+    background-color 220ms ease,
+    opacity 240ms ease;
+}
+
+.art-cursor-ring.is-active {
+  opacity: 1;
+}
+
+.art-cursor-ring.is-hovering {
+  width: 48px;
+  height: 48px;
+  margin-left: -24px;
+  margin-top: -24px;
+  background: var(--cursor-fill, rgba(207, 169, 104, 0.1));
+}
+
+.art-cursor-ring.is-pressing {
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  margin-top: -12px;
+}
+
+/* 天工榫卯：营造十字准星微光标 */
+.art-cursor-ring[data-cursor-theme='sunmao']::before,
+.art-cursor-ring[data-cursor-theme='sunmao']::after,
+.art-cursor-ring[data-cursor-theme='qinzong']::before,
+.art-cursor-ring[data-cursor-theme='qinzong']::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  background: var(--cursor-accent, rgba(217, 155, 82, 0.52));
+  transform: translate(-50%, -50%);
+}
+
+.art-cursor-ring[data-cursor-theme='sunmao']::before,
+.art-cursor-ring[data-cursor-theme='qinzong']::before {
+  width: 10px;
+  height: 1px;
+}
+
+.art-cursor-ring[data-cursor-theme='sunmao']::after,
+.art-cursor-ring[data-cursor-theme='qinzong']::after {
+  width: 1px;
+  height: 10px;
+}
+
+.art-cursor-ring[data-cursor-theme='qinglv'] {
+  --cursor-accent: rgba(45, 114, 98, 0.6);
+  --cursor-fill: rgba(167, 52, 40, 0.1);
+}
+
+.art-cursor-ring[data-cursor-theme='sunmao'] {
+  --cursor-accent: rgba(217, 155, 82, 0.65);
+  --cursor-fill: rgba(217, 155, 82, 0.12);
+}
+
+.art-cursor-ring[data-cursor-theme='youming'] {
+  --cursor-accent: rgba(56, 214, 224, 0.72);
+  --cursor-fill: rgba(56, 214, 224, 0.14);
+  box-shadow: 0 0 12px rgba(56, 214, 224, 0.2);
+}
+
+.art-cursor-ring[data-cursor-theme='qinzong'] {
+  --cursor-accent: rgba(216, 176, 104, 0.72);
+  --cursor-fill: rgba(216, 176, 104, 0.12);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .art-cursor-ring {
+    display: none !important;
+  }
+}
+
+/* -------------------- 2. 步移景异卷轴入场动效 -------------------- */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 720ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-item.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* -------------------- 0. 全站专属定制 SVG 展馆徽标 -------------------- */
+.pavilion-logo {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), filter 260ms ease;
+}
+
+.pavilion-logo svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.pavilion-logo--hub {
+  filter: drop-shadow(0 4px 12px rgba(207, 169, 104, 0.25));
+}
+
+.pavilion-logo--qinglv {
+  filter: drop-shadow(0 4px 10px rgba(28, 92, 82, 0.3));
+}
+
+.pavilion-logo--sunmao {
+  filter: drop-shadow(0 4px 12px rgba(217, 155, 82, 0.24));
+}
+
+.pavilion-logo--youming {
+  filter: drop-shadow(0 0 12px rgba(56, 214, 224, 0.38));
+}
+
+.pavilion-logo--qinzong {
+  filter: drop-shadow(0 4px 12px rgba(216, 176, 104, 0.26));
+}
+
+a:hover > .pavilion-logo {
+  transform: scale(1.05);
+}
+
+/* -------------------- 3. 万象格物 · 左下角随行停靠坞（返回总馆 + 游馆印册） -------------------- */
+.corner-dock {
+  position: fixed;
+  left: 22px;
+  bottom: 22px;
+  z-index: 85;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.corner-home-fab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px 8px 11px;
+  font-family: 'Songti SC', 'STSong', 'Noto Serif SC', serif;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: #f4ece0;
+  text-decoration: none;
+  background: rgba(15, 20, 27, 0.84);
+  border: 1px solid rgba(207, 169, 104, 0.36);
+  border-radius: 999px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+  cursor: pointer;
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease,
+    box-shadow 240ms ease,
+    color 240ms ease;
+}
+
+.corner-home-fab[hidden] {
+  display: none !important;
+}
+
+.corner-home-fab:hover {
+  transform: translateY(-2px);
+  color: #fff6e6;
+  border-color: #e6c27b;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.44);
+}
+
+.corner-home-arrow {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  line-height: 1;
+  color: #e8c682;
+  background: rgba(207, 169, 104, 0.16);
+  border: 1px solid rgba(207, 169, 104, 0.32);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.corner-home-fab:hover .corner-home-arrow {
+  transform: translateX(-2px);
+}
+
+.passport-fab {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 14px 8px 10px;
+  font-family: 'Songti SC', 'STSong', 'Noto Serif SC', serif;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: #f4ece0;
+  background: rgba(15, 20, 27, 0.86);
+  border: 1px solid rgba(207, 169, 104, 0.42);
+  border-radius: 999px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.34);
+  cursor: pointer;
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease,
+    box-shadow 240ms ease;
+}
+
+.passport-fab:hover {
+  transform: translateY(-2px);
+  border-color: #e6c27b;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+}
+
+.passport-fab.is-complete {
+  border-color: #f0cc80;
+  box-shadow:
+    0 0 24px rgba(224, 178, 92, 0.38),
+    0 12px 30px rgba(0, 0, 0, 0.42);
+}
+
+.passport-fab-seal {
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Kaiti SC', 'STKaiti', serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff6e8;
+  background: #a93226;
+}
+
+.passport-fab-count {
+  color: #e8c682;
+  font-weight: 600;
+}
+
+/* 总馆画匣上的已集印章角标 */
+.hub-stamp-pill {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: #fff4e4;
+  background: rgba(168, 48, 36, 0.9);
+  border: 1px solid rgba(246, 212, 152, 0.55);
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32);
+  pointer-events: none;
+}
+
+/* 游馆印册典藏弹窗 */
+.passport-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 160;
+  padding: 24px;
+  background: rgba(6, 9, 14, 0.78);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.passport-modal-backdrop[hidden] {
+  display: none;
+}
+
+.passport-modal {
+  width: min(860px, 100%);
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+  padding: 26px 28px;
+  color: #f3ece0;
+  background: linear-gradient(160deg, #141a24 0%, #0b0f16 100%);
+  border: 1px solid rgba(212, 174, 104, 0.42);
+  border-radius: 14px;
+  box-shadow: 0 32px 84px rgba(0, 0, 0, 0.65);
+  font-family: 'Songti SC', 'STSong', 'Noto Serif SC', serif;
+}
+
+.passport-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(212, 174, 104, 0.18);
+}
+
+.passport-eyebrow {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.24em;
+  color: #cfa968;
+  margin-bottom: 4px;
+}
+
+.passport-head h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.passport-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 174, 104, 0.34);
+  background: transparent;
+  color: #d6cbb8;
+  cursor: pointer;
+}
+
+.passport-close:hover {
+  border-color: #e6c27b;
+  color: #fff;
+}
+
+.passport-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 20px 0;
+}
+
+.passport-card {
+  padding: 16px 18px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(212, 174, 104, 0.16);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: border-color 240ms ease, background-color 240ms ease;
+}
+
+.passport-card.is-collected {
+  background: rgba(169, 50, 38, 0.08);
+  border-color: rgba(226, 182, 102, 0.48);
+}
+
+.passport-seal-box {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Kaiti SC', 'STKaiti', serif;
+  font-size: 18px;
+  line-height: 1.05;
+  text-align: center;
+  border: 1.5px dashed rgba(212, 174, 104, 0.32);
+  color: rgba(212, 174, 104, 0.4);
+}
+
+.passport-card.is-collected .passport-seal-box {
+  border: 2px solid #b83a2c;
+  background: #a93226;
+  color: #fff6e8;
+  box-shadow: 0 6px 18px rgba(169, 50, 38, 0.36);
+}
+
+.passport-card-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.passport-card-info strong {
+  display: block;
+  font-size: 15px;
+  letter-spacing: 0.1em;
+}
+
+.passport-card-info p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #9ba8b5;
+}
+
+.passport-card-link {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #dfb870;
+  text-decoration: underline;
+}
+
+.passport-footer {
+  padding-top: 16px;
+  border-top: 1px solid rgba(212, 174, 104, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.passport-owner-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: #c2b9a8;
+}
+
+.passport-owner-input {
+  width: 150px;
+  padding: 6px 10px;
+  font-size: 13px;
+  color: #fff6e8;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(212, 174, 104, 0.35);
+  border-radius: 4px;
+}
+
+.passport-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.passport-btn {
+  padding: 8px 16px;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  border-radius: 4px;
+  cursor: pointer;
+  border: 1px solid rgba(212, 174, 104, 0.45);
+  background: transparent;
+  color: #f3ead8;
+  transition: all 200ms ease;
+}
+
+.passport-btn:hover {
+  border-color: #f0cc80;
+  color: #fff;
+}
+
+.passport-btn--gold {
+  background: #a93226;
+  border-color: #c94638;
+  color: #fff8ee;
+}
+
+.passport-btn--gold:hover {
+  filter: brightness(1.08);
+}
+
+/* 四象合璧流光彩蛋全屏庆贺环 */
+.four-realms-celebration {
+  position: fixed;
+  inset: 0;
+  z-index: 155;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fourRealmsFade 2.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.four-realms-ring {
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  border: 2px solid rgba(235, 198, 118, 0.85);
+  box-shadow:
+    0 0 60px rgba(235, 198, 118, 0.42),
+    inset 0 0 60px rgba(64, 198, 192, 0.28);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, rgba(16, 22, 32, 0.88) 0%, rgba(16, 22, 32, 0.35) 72%, transparent 100%);
+  color: #f9eed4;
+  text-align: center;
+  gap: 8px;
+}
+
+.four-realms-ring strong {
+  font-size: 28px;
+  letter-spacing: 0.24em;
+}
+
+.four-realms-ring span {
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  color: #dfbe78;
+}
+
+@keyframes fourRealmsFade {
+  0% {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+  18% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  78% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+}
+
+@media (max-width: 720px) {
+  .passport-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .corner-dock {
+    left: 14px;
+    bottom: 14px;
+    gap: 7px;
+  }
+}

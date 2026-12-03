@@ -1,0 +1,242 @@
+/* ==========================================================================
+   《万象格物》跨主馆与四分馆柔和渐进式启幕加载转场样式（零闪烁、零串色版）
+   核心保障：
+   1. 五馆全部主题色通过 [data-curtain-theme] 静态写死在 CSS，不依赖 JS 首帧注入
+   2. 启幕节点置于 <body> 首行，配合 html[data-curtain-entering='1'] 第 0ms 无缝接力 68% 进度
+   3. 100vw 水平居中 + 精确 px 锁定每行高度 + 即时可用典藏宋体栈，水平/垂直 0px 零跳动
+   ========================================================================== */
+
+/* 五馆专属启幕配色单一真理源（静态 CSS，零延迟零串色） */
+.pavilion-curtain[data-curtain-theme='hub'] {
+  --curtain-bg: #080c12;
+  --curtain-text: #f5f1e8;
+  --curtain-sub: #9aa8b6;
+  --curtain-accent: #cfa968;
+  --curtain-glow: rgba(207, 169, 104, 0.22);
+  --curtain-seal-bg: #a73428;
+  --curtain-seal-text: #fbf2e4;
+}
+
+.pavilion-curtain[data-curtain-theme='qinglv'] {
+  --curtain-bg: #162728;
+  --curtain-text: #f2ead8;
+  --curtain-sub: #a9c1bc;
+  --curtain-accent: #57b89c;
+  --curtain-glow: rgba(68, 166, 140, 0.24);
+  --curtain-seal-bg: #a73428;
+  --curtain-seal-text: #fbf3e6;
+}
+
+.pavilion-curtain[data-curtain-theme='sunmao'] {
+  --curtain-bg: #16100c;
+  --curtain-text: #f4e9d8;
+  --curtain-sub: #c2ae95;
+  --curtain-accent: #dfa256;
+  --curtain-glow: rgba(217, 155, 82, 0.24);
+  --curtain-seal-bg: #b53a2c;
+  --curtain-seal-text: #fff5e6;
+}
+
+.pavilion-curtain[data-curtain-theme='youming'] {
+  --curtain-bg: #04121f;
+  --curtain-text: #e6f6fc;
+  --curtain-sub: #8ec2da;
+  --curtain-accent: #38d6e0;
+  --curtain-glow: rgba(56, 214, 224, 0.24);
+  --curtain-seal-bg: #127d96;
+  --curtain-seal-text: #ecfcff;
+}
+
+.pavilion-curtain[data-curtain-theme='qinzong'] {
+  --curtain-bg: #0a0b0f;
+  --curtain-text: #f4efe4;
+  --curtain-sub: #b3ada0;
+  --curtain-accent: #d8b068;
+  --curtain-glow: rgba(216, 176, 104, 0.22);
+  --curtain-seal-bg: #221e17;
+  --curtain-seal-text: #e6c37d;
+}
+
+/* 跨页首帧锁定根背景色，彻底杜绝流式解析期间闪露页面浅色底板 */
+html[data-curtain-entering='1'],
+html[data-curtain-entering='1'] body {
+  background: var(--curtain-entering-bg, #080c12) !important;
+}
+
+.pavilion-curtain {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--curtain-bg, #080c12);
+  color: var(--curtain-text, #f4efe4);
+  font-family: 'Songti SC', 'STSong', 'Noto Serif SC', 'SimSun', serif;
+  font-size: 16px;
+  line-height: 1;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  box-sizing: border-box;
+  isolation: isolate;
+  transition:
+    opacity 540ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 540ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 首帧跨页接力瞬间：无过渡延迟立即全覆，与离场最后一帧 100% 像素一致 */
+html[data-curtain-entering='1'] .pavilion-curtain {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: none !important;
+}
+
+/* 主动落幕（离场）或维持加载中状态 */
+.pavilion-curtain.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* 柔光气氛光晕 */
+.pavilion-curtain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 46%,
+    var(--curtain-glow, rgba(207, 169, 104, 0.18)) 0%,
+    transparent 62%
+  );
+}
+
+.curtain-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  padding: 24px 32px;
+  width: 520px;
+  max-width: 92vw;
+  box-sizing: border-box;
+  opacity: 0;
+  transition: opacity 380ms ease;
+}
+
+html[data-curtain-entering='1'] .curtain-inner {
+  opacity: 1;
+  transition: none !important;
+}
+
+.pavilion-curtain.is-visible .curtain-inner {
+  opacity: 1;
+}
+
+/* 展馆定制 SVG 徽标容器：固定 54px 物理盒模型，杜绝字体与跨页跳动 */
+.curtain-seal {
+  width: 54px;
+  height: 54px;
+  margin: 0;
+  padding: 0;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  filter: drop-shadow(0 8px 22px var(--curtain-glow, rgba(207, 169, 104, 0.32)));
+  box-sizing: border-box;
+}
+
+.curtain-seal svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.curtain-vol {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 20px;
+  line-height: 20px;
+  font-family: 'Songti SC', 'STSong', 'Noto Serif SC', 'SimSun', serif;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  color: var(--curtain-accent, #cfa968);
+  white-space: nowrap;
+}
+
+.curtain-title {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  line-height: 46px;
+  font-family: 'Songti SC', 'STSong', 'Noto Serif SC', 'SimSun', serif;
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: var(--curtain-text, #f6f1e6);
+  white-space: nowrap;
+}
+
+.curtain-poem {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  line-height: 24px;
+  font-family: 'Songti SC', 'STSong', 'Noto Serif SC', 'SimSun', serif;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  color: var(--curtain-sub, #aeb7c2);
+  white-space: nowrap;
+}
+
+/* 极细流光加载丝线 */
+.curtain-progress-track {
+  margin-top: 8px;
+  width: 210px;
+  height: 2px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.curtain-progress-bar {
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--curtain-accent, #cfa968) 45%,
+    #fff8eb 100%
+  );
+  transition: width 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 跨页首帧瞬间，进度条直接静态停在 68% 承接上一页进度，彻底杜绝闪回 0% */
+html[data-curtain-entering='1'] .curtain-progress-bar {
+  width: 68%;
+  transition: none !important;
+}
