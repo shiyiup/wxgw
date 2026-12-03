@@ -16,7 +16,7 @@
 # 安装依赖
 npm install
 
-# 启动本地热更新开发服务（默认访问 http://localhost:5173/wxgw/#/）
+# 启动本地热更新开发服务（默认访问 http://localhost:5173/#/）
 npm run dev
 
 # 执行静态类型检查与生产打包

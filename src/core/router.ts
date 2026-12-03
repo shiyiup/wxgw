@@ -11,6 +11,7 @@
 import { initArtCursor } from './experience';
 import { PavilionScope, runInScope } from './lifecycle';
 import { initPassportWidget } from './passport';
+import { syncPavilionFavicon } from './pavilionLogos';
 import { PAVILION_META, PavilionKey, revealCurtain, showCurtain } from './transition';
 
 export interface PavilionModule {
@@ -133,9 +134,10 @@ export function startHashRouter(): void {
       activeScope = null;
     }
 
-    // 4. 同步切换根状态、标题、单一展馆专属样式表与 DOM 模板（零样式串扰）
+    // 4. 同步切换根状态、标题、标签页专属图标、单一展馆样式表与 DOM 模板（零样式串扰）
     document.body.style.overflow = '';
     document.title = meta.pageTitle;
+    syncPavilionFavicon(targetKey);
     document.documentElement.setAttribute('data-pavilion', targetKey);
     if (meta.initialTheme) {
       document.documentElement.setAttribute('data-theme', meta.initialTheme);

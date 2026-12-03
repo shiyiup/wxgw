@@ -73,3 +73,19 @@ export const PAVILION_LOGO_SVG: Record<PavilionKey, string> = {
     <circle cx="21.1" cy="21.1" r="0.85" fill="#ffc2c7"/>
   </svg>`,
 };
+
+/** 将浏览器标签页图标（Favicon）实时同步为当前展馆的专属纯矢量 SVG 徽标 */
+export function syncPavilionFavicon(key: PavilionKey): void {
+  const svg = PAVILION_LOGO_SVG[key];
+  const dataUri = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+
+  let link = document.getElementById('pavilion-favicon') as HTMLLinkElement | null;
+  if (!link) {
+    link = document.createElement('link');
+    link.id = 'pavilion-favicon';
+    link.rel = 'icon';
+    link.type = 'image/svg+xml';
+    document.head.appendChild(link);
+  }
+  link.href = dataUri;
+}
