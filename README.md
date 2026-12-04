@@ -7,7 +7,7 @@
 一座以纯算法实时渲染、物理交互与算法声景构筑的博物馆级中文数字互动艺术站。
 全站零外部图片与音频重素材，单页哈希路由按需加载，四馆皆备双境域全帧同步淡化与高清典藏作品导出。
 
-[在线漫游总馆](https://shiyiup.github.io/wxgw/#/) · [卷壹·千峰青绿](https://shiyiup.github.io/wxgw/#/qinglv) · [卷贰·天工榫卯](https://shiyiup.github.io/wxgw/#/sunmao) · [卷叁·幽溟万米](https://shiyiup.github.io/wxgw/#/youming) · [卷肆·微芒擒纵](https://shiyiup.github.io/wxgw/#/qinzong)
+[在线漫游总馆](https://wxgw.longyu.icu/#/) · [卷壹·千峰青绿](https://wxgw.longyu.icu/#/qinglv) · [卷贰·天工榫卯](https://wxgw.longyu.icu/#/sunmao) · [卷叁·幽溟万米](https://wxgw.longyu.icu/#/youming) · [卷肆·微芒擒纵](https://wxgw.longyu.icu/#/qinzong)
 
 </div>
 
@@ -111,6 +111,7 @@
 │   ├── sunmao/                    # 卷贰《天工榫卯》三维斗拱、试装台、举折力学与蓝图导出
 │   ├── youming/                   # 卷叁《幽溟万米》浅海生态、五层拟真生物、声呐与潜航日志
 │   └── qinzong/                   # 卷肆《微芒擒纵》陀飞轮机芯、齿轮室、月相盘与铭牌导出
+├── public/CNAME                   # 自定义独立域名声明（wxgw.longyu.icu）
 ├── index.html                     # 单页应用唯一入口壳与首帧防闪脚本
 ├── vite.config.ts                 # 相对基准路径与按需分包构建配置
 └── CHANGELOG.md                   # 完整版本迭代变更日志
@@ -142,8 +143,8 @@ npm run preview
 
 ### GitHub Pages 自动发布与自定义域名
 
-1. 本仓库内置 `.github/workflows/deploy.yml`，在仓库 **Settings → Pages** 中将构建来源设为 **GitHub Actions**，每次推送至 `main` 分支即自动完成打包发布。
-2. `vite.config.ts` 已配置全场景通配的相对路径 `base: './'`，同时兼容默认子路径（`https://<用户名>.github.io/wxgw/#/`）与自定义独立域名根路径（如 `https://wxgw.你的域名.com/#/`），绑定自定义域名后无需修改任何构建路径即可直接访问。
+1. 本仓库内置 `.github/workflows/deploy.yml` 与 `public/CNAME`（已绑定自定义独立域名 `https://wxgw.longyu.icu/#/`），在仓库 **Settings → Pages** 中将构建来源设为 **GitHub Actions**，每次推送至 `main` 分支即自动完成打包发布。
+2. `vite.config.ts` 已配置全场景通配的相对路径 `base: './'`，同时兼容自定义独立域名根路径（`https://wxgw.longyu.icu/#/`）与默认子路径访问。
 
 ---
 
